@@ -59,7 +59,8 @@ class Plate:
         
         if self.empty == False:
 
-            if any(isinstance(item, Bread) for item in self.holding):
+            if any(isinstance(item, Bread) for item in self.holding):   # kollar om det är bnöd som finns
+
                 if isinstance(ingredient, Tomato):
                     print("plate needs to be empty")
                     return False
@@ -69,7 +70,8 @@ class Plate:
                     return False
                 
                 elif isinstance(ingredient,Meat):
-                    if any(isinstance(item, Meat) for item in self.holding):
+
+                    if any(isinstance(item, Meat) for item in self.holding):    #kollar om det redan finns kött 
                         print("meat already on plate")
                         return False
 
