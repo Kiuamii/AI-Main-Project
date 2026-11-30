@@ -1,5 +1,5 @@
 
-import items
+from . import items
 
 
 class Stove:
