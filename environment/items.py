@@ -36,67 +36,51 @@ class Plate:
           self.holding = []
           self.empty = True
 
-    def add_ingredient(self, ingredient):
+    def plate_ingredient(self, ingredient):
 
         if not isinstance(ingredient, tuple(self.VALID_INGREDIENT)):
             print("Invalid ingredient")
-            return
+            return False
 
         if self.empty == True:
 
             if isinstance(ingredient, Tomato):
                 if ingredient.state != "cooked":
                     print("tomato must be cooked")
-                    return
-            
+                    return False
+                
             elif isinstance(ingredient, Meat):
                 print("bread has to be on plate")
-                return
+                return False
                 
             self.holding.append(ingredient)
             self.empty = False
-            return
+            return True
         
         if self.empty == False:
 
             if any(isinstance(item, Bread) for item in self.holding):
                 if isinstance(ingredient, Tomato):
                     print("plate needs to be empty")
-                    return
+                    return False
 
                 elif isinstance(ingredient, Bread):
                     print("bread already on plate")
-                    return
+                    return False
                 
                 elif isinstance(ingredient,Meat):
+                    if any(isinstance(item, Meat) for item in self.holding):
+                        print("meat already on plate")
+                        return False
+
                     if ingredient.state != "cooked":
                         print("Meat must be cooked")
-                        return
+                        return False
 
                 self.holding.append(ingredient)
-                return
+                return True
             
             else:
                 print("plate occupied")
-                return
+                return False
             
-            
-
-                    
-                
-
-                 
-            
-                     
-                 
-
-    
-        
-       
-                    
-
-
-     
-        
-
-        
