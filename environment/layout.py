@@ -21,7 +21,17 @@ class Tile(Enum):
     PLATE = "P"
     WINDOW = "W"
 
-station_layout = {}
+spawn = []
+stations_layout = {}
+tile_at = {}
 
-for row in load_layout("test"):
+for r, row in enumerate(rows):
+    for c, ch in enumerate(row):
+        if ch == (1 or 2):
+            spawn[int(ch)] = (r, c)
+        tile = Tile(ch)
+        tile_at[(r,c)] = tile
+        positions[tile].append((r,c))
+
+
     
