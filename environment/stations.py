@@ -114,12 +114,25 @@ class Blender:
         self.timer = 0
         return item
     
-class Counter:
+class WorkCounter:
+
+    VALID_ITEMS = [items.Tomato, items.Meat, items.Bread, items.Plate]
 
     def __init__(self):
 
         self.occupied = False
         self.holding = []        # vad som finns på bordet
+
+    def place(self, item):
+
+        if not isinstance(item, tuple(self.VALID_INGREDIENT)):
+            print("invalid ingredient")
+            return False
+
+        if self.occupied == True:
+            print("counter occupied")
+            return False
+        
             
 
 
