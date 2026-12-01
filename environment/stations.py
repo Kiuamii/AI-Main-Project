@@ -142,8 +142,33 @@ class WorkCounter:
 
         print ("counter occupied")
         return False
+    
 
-            
+class ServingWindow:
+
+    VALID_ITEM = items.Plate
+
+    def __init__(self):
+        self.holding = []
+
+    def place(self,item):
+
+        if not isinstance(item,items.Plate):
+            print ("needs to be on a plate")
+            return False
+
+        if item.empty:
+            print ("plate is empty")
+            return False
+        
+        if not isinstance(item.holding[0], items.Tomato) and len(item.holding) < 2: # ifall bara bröd
+            print("order not finished: it just bread :( )")
+            return False
+
+        self.holding.append(item)
+        return True
+
+                
 class TomatoDeposts:
 
     def __init__(self):
