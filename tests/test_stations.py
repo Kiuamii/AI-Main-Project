@@ -1,3 +1,4 @@
+import pytest
 from environment import items, stations
 
 def run_station(station, ticks):
@@ -17,39 +18,39 @@ def describe(plate):
 
 
 # --- Plate 1: tomato (blend -> cook -> plate) ---
-tomato = items.Tomato()
-blender = stations.Blender()
-stove = stations.Stove()
-plate1 = items.Plate()
+def test_tomato_goes_through_blender_and_stove():
+    tomato = items.Tomato()
+    blender = stations.Blender()
+    stove = stations.Stove()
 
-assert blender.blend(tomato)
-run_station(blender, 3)               # blender timer = 3 ticks
-tomato = blender.take()
-print("Tomato after blender:", tomato.state)
+    assert blender.blend(tomato)
+    run_station(blender, 3)
+    tomato = blender.take()
+    assert tomato.state == "blended"
 
-assert stove.cook(tomato)
-run_station(stove, 5)                 # stove timer = 5 ticks
-tomato = stove.take()
-print("Tomato after stove:  ", tomato.state)
+    assert stove.cook(tomato)
+    run_station(stove, 5)
+    tomato = stove.take()
+    assert tomato.state == "cooked"
 
-assert plate1.plate_ingredient(tomato)
+    assert items.Plate().plate_ingredient(tomato)
 
 
 # --- Meat: cook it ---
-meat = items.Meat()
-assert stove.cook(meat)
-run_station(stove, 5)
-meat = stove.take()
-print("Meat after stove:    ", meat.state)
+def test_stove_cooks_meat():
+    stove = stations.Stove()
+    assert stove.cook(items.Meat())
+    run_station(stove, 5)
+    assert stove.take().state == "cooked"
 
 
 # --- Plate 2: bread first, then the cooked meat ---
-plate2 = items.Plate()
-assert plate2.plate_ingredient(items.Bread())
-assert plate2.plate_ingredient(meat)
+def test_burger_is_bread_then_meat():
+    stove = stations.Stove()
+    stove.cook(items.Meat())
+    run_station(stove, 5)
 
-
-# --- Results ---
-print()
-print("Plate 1 contents:", describe(plate1))
-print("Plate 2 contents:", describe(plate2))
+    plate = items.Plate()
+    assert plate.plate_ingredient(items.Bread())
+    assert plate.plate_ingredient(stove.take())
+    assert describe(plate) == ["Bread", "Meat (cooked)"]

@@ -30,20 +30,20 @@ def load_layout(name):
     with open(path) as f:
         rows = f.read().splitlines()
     
-    spawn = []
+    spawn = {}
     station_positions = defaultdict(list)
     tile_at = {}
 
     for r, row in enumerate(rows):
         for c, ch in enumerate(row):
-            if ch == (1 or 2):
+            if ch in "12":
                 spawn[int(ch)] = (r, c)
                 ch = "."
             tile = Tile(ch)
             tile_at[(r,c)] = tile
             station_positions[tile].append((r,c))
 
-    return Layout(spawn, station_positions, tile_at,
+    return Layout(tile_at, station_positions, spawn,
                   height=len(rows), width=len(rows[0]))
 
     
