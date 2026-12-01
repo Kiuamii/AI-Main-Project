@@ -114,6 +114,15 @@ class Blender:
         self.timer = 0
         return item
     
+class Counter:
+
+    def __init__(self):
+
+        self.occupied = False
+        self.holding = []        # vad som finns på bordet
+            
+
+
 
 class TomatoDeposts:
 
@@ -151,3 +160,4 @@ class PlateDeposts:
     def take(self):
         tomato = items.Plate()
         return tomato
+
