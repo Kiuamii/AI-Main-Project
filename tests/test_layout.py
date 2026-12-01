@@ -1,7 +1,7 @@
 import pytest
 from environment.layout import load_layout, Tile
 
-MAPS = ["open", "split"]   # change to the names of the map files you have
+MAPS = ["open", "split"]
 
 def test_size_is_7x7():
     layout = load_layout("open")

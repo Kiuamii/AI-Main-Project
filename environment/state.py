@@ -10,6 +10,7 @@ class Chef:
     facing: Action = Action.DOWN
     holding: object = None
 
+@dataclass
 class GameState: # Håller koll på alla saker som ändrar på sig under spelet!!
     layout: Layout
     chefs: list
@@ -23,12 +24,16 @@ def new_game(layout):
 
     station_at = {}
     for pos in layout.station_position[Tile.STOVE]:
-        station_at[pos] = stations.Stove
+        station_at[pos] = stations.Stove()
     for pos in layout.station_position[Tile.BLENDER]:
-        station_at[pos] = stations.Blender
+        station_at[pos] = stations.Blender()
     for pos in layout.station_position[Tile.COUNTER]:
-        station_at[pos] = stations.WorkCounter #borde räknas eftersom den måste veta om occupied eller inte
+        station_at[pos] = stations.WorkCounter() #borde räknas eftersom den måste veta om occupied eller inte
 
     return GameState(layout, chefs, station_at)
+
+if __name__ == "__main__":
+    from environment.layout import load_layout
+    print(new_game(load_layout("open")))
 
 
