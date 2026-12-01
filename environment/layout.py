@@ -22,7 +22,7 @@ class Tile(Enum):
     WINDOW = "W"
 
 spawn = []
-stations_layout = {}
+stations_at = {}
 tile_at = {}
 
 for r, row in enumerate(rows):
@@ -31,7 +31,7 @@ for r, row in enumerate(rows):
             spawn[int(ch)] = (r, c)
         tile = Tile(ch)
         tile_at[(r,c)] = tile
-        positions[tile].append((r,c))
+        stations_at[tile].append((r,c))
 
 
     
