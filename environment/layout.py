@@ -24,4 +24,4 @@ class Tile(Enum):
 station_layout = {}
 
 for row in load_layout("test"):
-    
+    pass # gör absoult inget ville bara inte ha en röd fil lol
