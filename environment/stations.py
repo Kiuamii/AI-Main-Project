@@ -167,6 +167,21 @@ class ServingWindow:
 
         self.holding.append(item)
         return True
+    
+    # gets called every tick clearar det den håller 
+    def serv(self):
+
+        served = []
+        
+        for plate in self.holding:
+            if isinstance(plate.holding[0], items.Tomato):
+                served.append("soup")
+            else:
+                served.append("hamburger")
+        self.holding = []
+        return served    
+
+
 
                 
 class TomatoDeposts:
