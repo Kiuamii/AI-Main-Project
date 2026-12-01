@@ -142,6 +142,12 @@ class WorkCounter:
 
         print ("counter occupied")
         return False
+
+    def take(self):
+        if self.occupied == False:
+            return None
+        self.occupied = False
+        return self.holding.pop()
     
 
 class ServingWindow:
@@ -172,7 +178,7 @@ class ServingWindow:
     def serv(self):
 
         served = []
-        
+
         for plate in self.holding:
             if isinstance(plate.holding[0], items.Tomato):
                 served.append("soup")
