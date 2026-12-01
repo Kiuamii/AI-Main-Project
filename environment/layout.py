@@ -1,25 +1,15 @@
 from pathlib import Path
 from enum import Enum
+from dataclasses import dataclass
+from collections import defaultdict
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-LAYOUT_DIR = PROJECT_ROOT / "layout"
-
-def load_layout(name):
-    path = LAYOUT_DIR / f"{name}.txt"
-    with open(path) as f:
-        rows = f.read().splitlines()
-    
-    spawn = []
-    stations_at = {}
-    tile_at = {}
-
-    for r, row in enumerate(rows):
-        for c, ch in enumerate(row):
-            if ch == (1 or 2):
-                spawn[int(ch)] = (r, c)
-            tile = Tile(ch)
-            tile_at[(r,c)] = tile
-            stations_at[tile].append((r,c))
+@dataclass
+class Layout:
+    tile_at: dict
+    station_position: dict
+    spawn: dict
+    height: int
+    width: int
 
 class Tile(Enum):
     FLOOR = "."
@@ -31,5 +21,29 @@ class Tile(Enum):
     TOMATO = "T"
     PLATE = "P"
     WINDOW = "W"
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+LAYOUT_DIR = PROJECT_ROOT / "layout"
+
+def load_layout(name):
+    path = LAYOUT_DIR / f"{name}.txt"
+    with open(path) as f:
+        rows = f.read().splitlines()
+    
+    spawn = []
+    station_positions = defaultdict(list)
+    tile_at = {}
+
+    for r, row in enumerate(rows):
+        for c, ch in enumerate(row):
+            if ch == (1 or 2):
+                spawn[int(ch)] = (r, c)
+                ch = "."
+            tile = Tile(ch)
+            tile_at[(r,c)] = tile
+            station_positions[tile].append((r,c))
+
+    return Layout(spawn, station_positions, tile_at,
+                  height=len(rows), width=len(rows[0]))
 
     
