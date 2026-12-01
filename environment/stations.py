@@ -125,18 +125,25 @@ class WorkCounter:
 
     def place(self, item):
 
-        if not isinstance(item, tuple(self.VALID_INGREDIENT)):
-            print("invalid ingredient")
+        if not isinstance(item, tuple(self.VALID_ITEMS)):
+            print("invalid item")
             return False
 
-        if self.occupied == True:
-            print("counter occupied")
-            return False
-        
+        if self.occupied == False:
+            self.holding.append(item)
+            self.occupied = True
+            return True
             
+        if self.occupied == True:
 
+            if isinstance(self.holding[0],items.Plate):
+                
+                return self.holding[0].plate_ingredient(item)
 
+        print ("counter occupied")
+        return False
 
+            
 class TomatoDeposts:
 
     def __init__(self):
