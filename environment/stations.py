@@ -113,3 +113,41 @@ class Blender:
         self.finished = False
         self.timer = 0
         return item
+    
+
+class TomatoDeposts:
+
+    def __init__(self):
+        pass
+
+    def take(self):
+        tomato = items.Tomato()
+        return tomato
+
+class MeatDeposts:
+
+    def __init__(self):
+        pass
+
+    def take(self):
+        tomato = items.Meat()
+        return tomato
+
+
+class BreadDeposts:
+
+    def __init__(self):
+        pass
+
+    def take(self):
+        tomato = items.Bread()
+        return tomato
+
+class PlateDeposts:
+
+    def __init__(self):
+        pass
+
+    def take(self):
+        tomato = items.Plate()
+        return tomato
