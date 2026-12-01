@@ -8,6 +8,11 @@ def load_layout(name):
     path = LAYOUT_DIR / f"{name}.txt"
     with open(path) as f:
         rows = f.read().splitlines()
+    
+    spawn = []
+    stations_at = {}
+    tile_at = {}
+
     for r, row in enumerate(rows):
         for c, ch in enumerate(row):
             if ch == (1 or 2):
@@ -26,9 +31,5 @@ class Tile(Enum):
     TOMATO = "T"
     PLATE = "P"
     WINDOW = "W"
-
-spawn = []
-stations_at = {}
-tile_at = {}
 
     
