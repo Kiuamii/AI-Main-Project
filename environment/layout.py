@@ -21,6 +21,7 @@ class Tile(Enum):
     TOMATO = "T"
     PLATE = "P"
     WINDOW = "W"
+    TRASHCAN = "U"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LAYOUT_DIR = PROJECT_ROOT / "layout"
