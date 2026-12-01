@@ -187,6 +187,11 @@ class ServingWindow:
         self.holding = []
         return served    
 
+class Trashcan:
+
+    def trash(self, item):
+        return True
+
 
 
                 
