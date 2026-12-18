@@ -19,7 +19,7 @@ def move(state, actions, events):
     for chef, action in zip(state.chefs, actions):
         if action in MOVES:
             r, c = chef.pos
-            dr, dc = MOVES(action)
+            dr, dc = MOVES[action]
             targets.append((r + dr, c + dc))
         else:
             targets.append(chef.pos)
@@ -28,7 +28,7 @@ def move(state, actions, events):
 
     for i, chef in enumerate(state.chefs):
         target = targets[i]
-        if targets[chef] == chef.pos:
+        if target == chef.pos:
             continue
 
         if i == 0:
@@ -37,11 +37,11 @@ def move(state, actions, events):
             other_chef = 0
 
         blocked_move = (state.layout.tile_at.get(target) is not Tile.FLOOR 
-                        or chefs_current_pos[other_chef] == target[i] 
-                        or target[other_chef] == target[i])
+                        or chefs_current_pos[other_chef] == target 
+                        or targets[other_chef] == target)
 
         if blocked_move:
-            events.append("nuh uh", chef.number)
+            events.append(("nuh uh", chef.number))
         else:
             chef.pos = target
 
