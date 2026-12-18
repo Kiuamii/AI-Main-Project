@@ -54,7 +54,7 @@ def new_game(layout):
     game_orders.generate_seed(23645)
 
 
-    return GameState(layout, chefs, station_at)
+    return GameState(layout, chefs, station_at, game_orders)
 
 if __name__ == "__main__":
     from environment.layout import load_layout
