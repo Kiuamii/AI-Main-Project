@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from environment.actions import Action
 from environment.layout import Layout, Tile
 from environment import stations
@@ -10,6 +10,7 @@ class Chef:
     facing: Action = Action.DOWN
     holding: object = None
 
+# 
 @dataclass
 class GameState: # Håller koll på alla saker som ändrar på sig under spelet!!
     layout: Layout

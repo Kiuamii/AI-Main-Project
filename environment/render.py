@@ -1,4 +1,7 @@
-def render(state): # TAR EMOT GAMESTATE
+
+# Takes the game state as an argument, and loads
+
+def render(state):
     layout = state.layout
     chefs = state.chefs
     grid = [[" "]*layout.width for _ in range(layout.height)]
@@ -13,8 +16,3 @@ def render(state): # TAR EMOT GAMESTATE
     lines = ["".join(row) for row in grid]
 
     return "\n".join(lines)
-
-if __name__ == "__main__":
-    from environment.layout import load_layout
-    from environment.state import new_game
-    print(render(new_game(load_layout("open"))))
