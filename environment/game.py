@@ -24,4 +24,24 @@ def move(state, actions, events):
         else:
             targets.append(chef.pos)
 
-    chefs_current_pos = 
+    chefs_current_pos = [chefs.pos for chefs in state.chefs]
+
+    for i, chef in enumerate(state.chefs):
+        target = targets[i]
+        if targets[chef] == chef.pos:
+            continue
+
+        if i == 0:
+            other_chef = 1
+        else:
+            other_chef = 0
+
+        blocked_move = (state.layout.tile_at.get(target) is not Tile.FLOOR 
+                        or chefs_current_pos[other_chef] == target[i] 
+                        or target[other_chef] == target[i])
+
+        if blocked_move:
+            events.append("nuh uh", chef.number)
+        else:
+            chef.pos = target
+
