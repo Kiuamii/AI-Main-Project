@@ -12,7 +12,7 @@ class Stove:
         self.finished = False  # finhsed cooking ?
         self.timer = 0
 
-    def cook(self, ingredient):
+    def place(self, ingredient):
 
         if self.in_use == True:
             print("stove in use")
@@ -71,7 +71,7 @@ class Blender:
         self.finished = False  # finhsed blending?
         self.timer = 0
 
-    def blend(self, ingredient):
+    def place(self, ingredient):
 
         if self.in_use == True:
             print("blender in use")
@@ -189,7 +189,7 @@ class ServingWindow:
 
 class Trashcan:
 
-    def trash(self, item):
+    def place(self, item):
         return True
 
 
