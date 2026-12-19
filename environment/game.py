@@ -2,7 +2,7 @@ from environment.actions import MOVES, Action
 from environment.layout import Tile
 
 
-def step(state, actions):
+def progress(state, actions):
     event_log = []
 
     for chef, action in zip(state.chefs, actions):
