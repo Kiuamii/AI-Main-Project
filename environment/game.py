@@ -1,6 +1,5 @@
 from environment.actions import MOVES, Action
 from environment.layout import Tile
-from environment import stations
 
 
 def step(state, actions):
@@ -45,10 +44,10 @@ def move(state, actions, event_log):
                         or targets[other_chef] == target)
 
         if blocked_move:
-            event_log.append((chef.number,"blocked", actions[i].value, state.tick))
+            event_log.append((state.tick, chef.number, "blocked", None, actions[i].value))
         else:
             chef.pos = target
-            event_log.append((chef.number, "moved", actions[i].value, state.tick))
+            event_log.append((state.tick, chef.number, "moved", None, actions[i].value))
 
 
 
@@ -67,6 +66,10 @@ def move(state, actions, event_log):
 #  #----------------------------------#
 #  | Trash   |  nothing  |  place()   |
 #  #----------------------------------#
+#  | counter |  take()   |  place()   |
+#  #----------------------------------#
+#
+#
 
 
 def interact(state, actions, event_log):
@@ -90,16 +93,18 @@ def interact(state, actions, event_log):
 
                 if item != None:
                     chef.holding = item
-                    event_log.append((chef.number, "picked", item, station))
+                    event_log.append((state.tick, chef.number, "picked", type(item).__name__, station))
         else:
 
             if hasattr(station, "place"):
 
-                placed = station.place
+                placed = station.place(chef.holding)
 
                 if placed != False:
-                    event_log.append((chef.number, "placed", chef.holding, station))
+                    event_log.append((state.tick, chef.number, "placed", type(chef.holding).__name__, station))
                     chef.holding = None
+
+                    
             
 
                 
