@@ -1,20 +1,21 @@
 from environment.actions import MOVES
 from environment.layout import Tile
+from environment import stations
 
 
 def step(state, actions):
-    events = []
+    event_log = []
 
     for chef, action in zip(state.chefs, actions):
         if action in MOVES:
             chef.facing = action
 
-    move(state, actions, events)
+    move(state, actions, event_log)
 
     state.tick += 1
-    return events
+    return event_log
 
-def move(state, actions, events):
+def move(state, actions, event_log): 
     targets = []
     for chef, action in zip(state.chefs, actions):
         if action in MOVES:
@@ -41,7 +42,11 @@ def move(state, actions, events):
                         or targets[other_chef] == target)
 
         if blocked_move:
-            events.append(("nuh uh", chef.number))
+            event_log.append((chef.number,"blocked", actions[i].value, state.tick))
         else:
             chef.pos = target
+            event_log.append((chef.number, "moved", actions[i].value, state.tick))
+
+
+
 
