@@ -93,7 +93,13 @@ def interact(state, actions, event_log):
 
                 if item != None:
                     chef.holding = item
-                    event_log.append((state.tick, chef.number, "picked", type(item).__name__, station))
+                    event_log.append((state.tick, chef.number, "picked", type(item).__name__, type(station).__name__))
+
+                elif item is True:
+                    event_log.append((state.tick, chef.number, "picked", None, type(station).__name__))
+                    
+
+                    
         else:
 
             if hasattr(station, "place"):
@@ -101,8 +107,11 @@ def interact(state, actions, event_log):
                 placed = station.place(chef.holding)
 
                 if placed != False:
-                    event_log.append((state.tick, chef.number, "placed", type(chef.holding).__name__, station))
+                    event_log.append((state.tick, chef.number, "placed", type(chef.holding).__name__, type(station).__name__))
                     chef.holding = None
+
+                elif placed is True:
+                    event_log.append((state.tick, chef.number, "cant placed", type(chef.holding).__name__, type(station).__name__))
 
                     
             
