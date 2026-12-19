@@ -51,6 +51,24 @@ def move(state, actions, event_log):
             event_log.append((chef.number, "moved", actions[i].value, state.tick))
 
 
+
+# lets the agent interact with the envoiroment 
+
+#  #----------------------------------#
+#  | STATION | EMTY HAND |  WITH ITEM |
+#  #----------------------------------#
+#  | Deposit |  take()   |  nothing   |
+#  #----------------------------------#
+#  | Stove   |  take()   |  place()   |
+#  #----------------------------------#
+#  | Blender |  take()   |  cook()    |
+#  #----------------------------------#
+#  | Window  |  nothing  |  place()   |
+#  #----------------------------------#
+#  | Trash   |  nothing  |  trash()   |
+#  #----------------------------------#
+
+
 def interact(state, actions, event_log):
 
     for chef, action in zip(state.chefs, actions):
