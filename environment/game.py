@@ -11,10 +11,13 @@ def step(state, actions):
             chef.facing = action
 
     move(state, actions, event_log)
+    interact(state, actions, event_log)
 
     state.tick += 1
     return event_log
 
+
+# moves the agents if the action is valid and stores everything that happend in event_log
 def move(state, actions, event_log): 
     targets = []
     for chef, action in zip(state.chefs, actions):
@@ -48,5 +51,10 @@ def move(state, actions, event_log):
             event_log.append((chef.number, "moved", actions[i].value, state.tick))
 
 
+def interact(state, actions, event_log):
+
+    for chef, action in zip(state.chefs, actions):
+        if action != Action.INTERACT:
+            continue    
 
 
