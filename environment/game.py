@@ -1,7 +1,7 @@
 from environment.actions import MOVES, Action
 from environment.layout import Tile
 
-
+#resposible for progessing the state. 
 def progress(state, actions):
     event_log = []
 
@@ -11,9 +11,30 @@ def progress(state, actions):
 
     move(state, actions, event_log)
     interact(state, actions, event_log)
+    update_sations(state, event_log)
+    update_orders(state, event_log)
 
+    
     state.tick += 1
     return event_log
+
+
+# helper fuction that updatetes all stations that need update, such as stove and blender
+def update_sations(state, event_log):
+
+    for r, c in state.station_at:
+        station = state.station_at.get((r, c))
+        if hasattr(station, "update"):
+            station.update()
+        if hasattr(station, "serv"):
+            served = station.serv()
+            state.orders.check_served(served)
+
+
+# helper funtion that updates the order
+def update_orders(state, event_log):
+    state.orders.decrease_time()
+    state.orders.wait_and_add()
 
 
 # moves the agents if the action is valid and stores everything that happend in event_log
@@ -95,8 +116,8 @@ def interact(state, actions, event_log):
                     chef.holding = item
                     event_log.append((state.tick, chef.number, "picked", type(item).__name__, type(station).__name__))
 
-                elif item is True:
-                    event_log.append((state.tick, chef.number, "picked", None, type(station).__name__))
+                else:
+                    event_log.append((state.tick, chef.number, "failed", None, type(station).__name__))
                     
 
                     
@@ -110,8 +131,8 @@ def interact(state, actions, event_log):
                     event_log.append((state.tick, chef.number, "placed", type(chef.holding).__name__, type(station).__name__))
                     chef.holding = None
 
-                elif placed is True:
-                    event_log.append((state.tick, chef.number, "cant placed", type(chef.holding).__name__, type(station).__name__))
+                else:
+                    event_log.append((state.tick, chef.number, "failed", type(chef.holding).__name__, type(station).__name__))
 
                     
             
