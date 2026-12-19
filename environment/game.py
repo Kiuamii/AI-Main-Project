@@ -11,7 +11,7 @@ def progress(state, actions):
 
     move(state, actions, event_log)
     interact(state, actions, event_log)
-    update_sations(state, event_log)
+    update_stations(state, event_log)
     update_orders(state, event_log)
 
     
@@ -20,7 +20,7 @@ def progress(state, actions):
 
 
 # helper fuction that updatetes all stations that need update, such as stove and blender
-def update_sations(state, event_log):
+def update_stations(state, event_log):
 
     for r, c in state.station_at:
         station = state.station_at.get((r, c))
