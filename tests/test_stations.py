@@ -23,12 +23,12 @@ def test_tomato_goes_through_blender_and_stove():
     blender = stations.Blender()
     stove = stations.Stove()
 
-    assert blender.blend(tomato)
+    assert blender.place(tomato)
     run_station(blender, 3)
     tomato = blender.take()
     assert tomato.state == "blended"
 
-    assert stove.cook(tomato)
+    assert stove.place(tomato)
     run_station(stove, 5)
     tomato = stove.take()
     assert tomato.state == "cooked"
@@ -39,7 +39,7 @@ def test_tomato_goes_through_blender_and_stove():
 # --- Meat: cook it ---
 def test_stove_cooks_meat():
     stove = stations.Stove()
-    assert stove.cook(items.Meat())
+    assert stove.place(items.Meat())
     run_station(stove, 5)
     assert stove.take().state == "cooked"
 
@@ -47,7 +47,7 @@ def test_stove_cooks_meat():
 # --- Plate 2: bread first, then the cooked meat ---
 def test_burger_is_bread_then_meat():
     stove = stations.Stove()
-    stove.cook(items.Meat())
+    stove.place(items.Meat())
     run_station(stove, 5)
 
     plate = items.Plate()
