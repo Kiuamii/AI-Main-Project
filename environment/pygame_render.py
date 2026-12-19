@@ -13,7 +13,7 @@ def draw(screen, state):
         floor_img = pygame.transform.scale(floor, (tile_size, tile_size))
 
         match tile:
-            case tile.FLOOR:
+            case Tile.FLOOR:
                 pygame.draw.rect(screen, (117, 96, 69), tile_pos)
                 screen.blit(floor_img, tile_pos)
 
