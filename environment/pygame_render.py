@@ -9,11 +9,14 @@ def draw(screen, state):
     for (r, c), tile in state.layout.tile_at.items():
         tile_pos = [c*tile_size, r*tile_size, tile_size, tile_size]
 
+        floor = pygame.image.load("assets/floor.png").convert_alpha()
+        floor_img = pygame.transform.scale(floor, (tile_size, tile_size))
+
         match tile:
             case Tile.FLOOR:
                 pygame.draw.rect(screen, (117, 96, 69), tile_pos)
-              #  floor = font.render('F', True, (0, 0, 0))
-              #  screen.blit(floor, tile_pos)
+                screen.blit(floor_img, tile_pos)
+
             case Tile.COUNTER:
                 pygame.draw.rect(screen, (61, 60, 58), tile_pos)
             case Tile.TOMATO:
