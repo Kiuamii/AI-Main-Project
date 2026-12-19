@@ -2,8 +2,17 @@ from environment.layout import load_layout
 from environment.state import new_game
 from environment.pygame_render import draw, tile_size
 from environment.game import step
+from environment.actions import Action, MOVES
 from agent.player import Player, Dud
 import pygame
+
+PYGAME_KEYS = {
+    pygame.K_w: Action.UP,
+    pygame.K_a: Action.LEFT,
+    pygame.K_d: Action.RIGHT,
+    pygame.K_s: Action.DOWN,
+    pygame.K_e: Action.INTERACT
+}
 
 def main():
 
@@ -11,25 +20,25 @@ def main():
 
     state = new_game(load_layout("open"))
 
-    screen = pygame.display.set_mode((layout.width * tile_size, layout.height * tile_size))
-
-    layout = state.layout
-    chefs = state.chefs
+# Screen opens window on computer that is the size of the amount of tiles (200px per tile)
+    screen = pygame.display.set_mode((state.layout.width * tile_size, state.layout.height * tile_size))
     agents = [Player(), Dud()]
 
+# Pygame clock takes care of framerate, uses clock.tick(), is NOT the same as game logic tick
     clock = pygame.time.Clock()
     running = True
-    player_pos = pygame.Vector2(0,0)
 
+# 
     while running:
 
-        events = pygame.event.get()
+        events = pygame.event.get() # Pygame event is not the same as ingame event, pygame version of interrupt
         for event in events:
             if event.type == pygame.QUIT:
                 running = False
-
-        actions = [agent.act(state) for agent in agents]
-        step(state, actions)
+            elif event.type == pygame.KEYDOWN:
+                action = PYGAME_KEYS.get(event.key)
+                if action is not None:
+                    step(state, action)
 
         draw(screen, state)
 
