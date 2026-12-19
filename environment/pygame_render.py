@@ -9,7 +9,7 @@ def draw(screen, state):
         tile_pos = [c*state.tile_size, r*tile_size, tile_size, tile_size]
 
         match tile:
-            case Tile.FLOOR:
+            case tile.FLOOR:
                 pygame.draw.rect(screen, (117, 96, 69), tile_pos)
             case tile.COUNTER:
                 pygame.draw.rect(screen, (117, 96, 69), tile_pos)
