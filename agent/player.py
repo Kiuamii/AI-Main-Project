@@ -2,7 +2,7 @@ import sys
 from environment.actions import Action
 
 KEYS = {"w": Action.UP, "s": Action.DOWN, "a": Action.LEFT,
-        "d": Action.RIGHT, "e": Action.PLACE, "r": Action.PICKUP}
+        "d": Action.RIGHT, "e": Action.INTERACT}
 
 class Player:
 

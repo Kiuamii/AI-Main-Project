@@ -5,8 +5,7 @@ class Action(Enum):
     DOWN = "down"
     LEFT = "left"
     RIGHT = "right"
-    PLACE = "place"
-    PICKUP = "pick up"
+    INTERACT = "interact"
     WAIT = "wait"
 
 MOVES = {Action.UP: (-1, 0), Action.DOWN: (1, 0),
