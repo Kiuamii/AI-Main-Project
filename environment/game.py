@@ -1,4 +1,4 @@
-from environment.actions import MOVES
+from environment.actions import MOVES, Action
 from environment.layout import Tile
 from environment import stations
 
@@ -61,18 +61,56 @@ def move(state, actions, event_log):
 #  #----------------------------------#
 #  | Stove   |  take()   |  place()   |
 #  #----------------------------------#
-#  | Blender |  take()   |  cook()    |
+#  | Blender |  take()   |  place()   |
 #  #----------------------------------#
 #  | Window  |  nothing  |  place()   |
 #  #----------------------------------#
-#  | Trash   |  nothing  |  trash()   |
+#  | Trash   |  nothing  |  place()   |
 #  #----------------------------------#
 
 
 def interact(state, actions, event_log):
 
     for chef, action in zip(state.chefs, actions):
-        if action != Action.INTERACT:
-            continue    
 
+        if action != Action.INTERACT:
+            continue 
+   
+        r, c = chef.pos
+        dr, dc = MOVES[chef.facing]
+        station = state.station_at.get((r + dr, c + dc))
+        if station is None:
+            continue
+
+        if chef.holding is None:
+
+            if hasattr(station, "take"):
+
+                item = station.take()
+
+                if item != None:
+                    chef.holding = item
+                    event_log.append((chef.number, "picked", item, station))
+        else:
+
+            if hasattr(station, "place"):
+
+                placed = station.place
+
+                if placed != False:
+                    event_log.append((chef.number, "placed", chef.holding, station))
+                    chef.holding = None
+            
+
+                
+
+            
+
+
+
+
+           
+
+
+    
 
