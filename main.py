@@ -1,7 +1,7 @@
 from environment.layout import load_layout
 from environment.state import new_game
 from environment.pygame_render import draw, tile_size
-from environment.game import step
+from environment.game import progress
 from environment.actions import Action, MOVES
 from agent.player import Player, Dud
 import pygame
@@ -38,7 +38,7 @@ def main():
             elif event.type == pygame.KEYDOWN:
                 action = PYGAME_KEYS.get(event.key)
                 if action is not None:
-                    step(state, action)
+                    progress(state, [action, Action.WAIT])
 
         draw(screen, state)
 
