@@ -13,6 +13,8 @@ PYGAME_KEYS = {
     pygame.K_s: Action.DOWN,
     pygame.K_e: Action.INTERACT
 }
+TICK_EVENT = pygame.USEREVENT   # A custom event for ticks
+TICK_MS = 250                   # length of every tick is ms
 
 def main():
 
@@ -28,6 +30,10 @@ def main():
     clock = pygame.time.Clock()
     running = True
 
+    pygame.time.set_timer(TICK_EVENT, TICK_MS)   # start the game tick timer once
+    pending_action = Action.WAIT                  # chef 1's action for the next tick
+
+
 # 
     while running:
 
@@ -35,10 +41,16 @@ def main():
         for event in events:
             if event.type == pygame.QUIT:
                 running = False
+
             elif event.type == pygame.KEYDOWN:
                 action = PYGAME_KEYS.get(event.key)
                 if action is not None:
-                    progress(state, [action, Action.WAIT])
+                    pending_action = action
+
+            elif event.type == pygame.TICK_EVENT:
+                progress (state, [pending_action, Action.WAIT])
+                pending_action = Action.WAIT
+            
 
         draw(screen, state)
 
