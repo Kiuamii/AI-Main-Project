@@ -1,6 +1,6 @@
 from environment.layout import load_layout
 from environment.state import new_game
-from environment.pygame_render import draw, tile_size
+from environment.pygame_render import draw, tile_size, load_kitchen
 from environment.game import progress
 from environment.actions import Action, MOVES
 from agent.player import Player, Dud
@@ -25,6 +25,7 @@ def main():
 # Screen opens window on computer that is the size of the amount of tiles (200px per tile)
     screen = pygame.display.set_mode((state.layout.width * tile_size, state.layout.height * tile_size))
     agents = [Player(), Dud()]
+    picture_at, overlays = load_kitchen(state.layout)
 
 # Pygame clock takes care of framerate, uses clock.tick(), is NOT the same as game logic tick
     clock = pygame.time.Clock()
@@ -52,7 +53,7 @@ def main():
                 pending_action = Action.WAIT
             
 
-        draw(screen, state)
+        draw(screen, state, picture_at, overlays)
 
         pygame.display.flip() #Actually renders stuff
 
