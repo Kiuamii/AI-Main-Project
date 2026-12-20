@@ -8,6 +8,8 @@ PICTURE_FILES = {
     (Tile.FLOOR,   "plain"): "assets/floor.png",
     (Tile.COUNTER, "plain"): "assets/counter.png",
     (Tile.COUNTER, "front"): "assets/counter_front.png",
+    (Tile.BLENDER, "full"): "assets/blender_full.png",
+    (Tile.BLENDER, "plain"): "assets/blender_empty.png",
 }
 
 FALLBACK_COLOUR = {
@@ -33,6 +35,11 @@ def floor_is(layout, pos):
             floor_around.append(direction)
     return floor_around
 
+def place_on_counter(layout, pictures_dict):
+    for (r, c), tile in layout.tile_at.items():
+        if tile == Tile.BLENDER:
+            print()
+
 def load_kitchen(layout):
 
     pictures = {}
@@ -47,7 +54,7 @@ def load_kitchen(layout):
             style = "plain"
         else:
             floor_around = floor_is(layout, (r,c))
-            if Action.DOWN in floor_around:
+            if Action.DOWN in floor_around or (r == (layout.height - 1)):
                 style = "front"
             else:
                 style = "plain"
