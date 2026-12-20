@@ -1,6 +1,7 @@
 
 from . import items
-
+COOKTIME = 40       # how long it takes to cook  (10 sec)(250ms ticks)
+BLENDTIME = 20      # how long it takes to blend (5 sec)(250ms ticks)
 
 class Stove:
 
@@ -35,7 +36,7 @@ class Stove:
 
         self.holding.append(ingredient)
         self.in_use = True
-        self.timer = 5      # timer på 5 tick kan bestama tick rate sedan och mactcha antal ticks som behövs
+        self.timer = COOKTIME      
         return True                      
 
     def update(self):       # kallas varje tick 
@@ -89,7 +90,7 @@ class Blender:
 
         self.holding.append(ingredient)
         self.in_use = True
-        self.timer = 3      # timer på 5 tick kan bestama tick rate sedan och mactcha antal ticks som behövs
+        self.timer = BLENDTIME     
         return True   
 
     def update(self):       # kallas varje tick 

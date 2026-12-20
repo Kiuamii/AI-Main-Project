@@ -1,10 +1,10 @@
 import random
 
 ORDERCOUNT = 20     # the amount of order in list
-ORDERTIME = 50      # how long a order is valid
+ORDERTIME = 160     # how long a order is valid (40 sec)(250ms ticks)
 
-WAITEXPECTED = 20   # excpected time of wait
-WAITVARIANCE = 10   # +- wait time
+WAITEXPECTED = 80   # excpected time of wait (40 sec)(250ms ticks)
+WAITVARIANCE = 20   # +- wait time (5 sec)(250ms ticks)
 
 
 
