@@ -2,11 +2,13 @@ import pygame
 from environment.layout import Tile
 from environment.actions import MOVES, Action
 from environment import stations
+from environment.state import Chef
 
 ######################################################################
 # VARIABLE DEFINITIONS:
 # tile_size : Size of one tile is 128px, pixel art is drawn of 16x16 canvas.
 # PICTURE_FILES : Contains all pixel art pngs that do NOT update during program.
+# CHEF_FILES : Contains all pixel art pngs in direction chef is facing.
 # OVERLAY_FILES : Contains all pixel art pngs that will update during program.
 # ON_COUNTER : Contains tiles that will be placed on a counter
 #              (items/stations that do not take up full tile).
@@ -28,6 +30,17 @@ PICTURE_FILES = {
     (Tile.WINDOW, "front"): "assets/window_front.png",
     (Tile.PLATE, "plain"): "assets/plate.png",
     (Tile.PLATE, "front"): "assets/plate_front.png"
+}
+
+CHEF_FILES = {
+    (1, Action.UP):    "assets/chef1_up.png",
+    (1, Action.DOWN):  "assets/chef1_down.png",
+    (1, Action.LEFT):  "assets/chef1_left.png",
+    (1, Action.RIGHT): "assets/chef1_right.png",
+    (2, Action.UP):    "assets/chef2_up.png",
+    (2, Action.DOWN):  "assets/chef2_down.png",
+    (2, Action.LEFT):  "assets/chef2_left.png",
+    (2, Action.RIGHT): "assets/chef2_right.png",
 }
 
 OVERLAY_FILES = {
@@ -68,8 +81,8 @@ FALLBACK_COLOR = {
 # draw : Draws every tile in the following order:
 #        1. Tiles that do not change during runtime.
 #        2. Stations that update during runtime, e.g. Blender, stove.
-#        3. Chefs.
-#        4. Interactable items.
+#        3. Interactable items.
+#        4. Chefs, the chef that stands on the higher row should be drawn first
 ######################################################################
 
 def floor_is(layout, pos):
@@ -91,10 +104,19 @@ def load_pictures(files):
         pictures[key] = image
     return pictures
 
+def load_chefs(files):
+    chef_pictures = {}
+    for key, filename in files.items():
+        image = pygame.image.load(filename).convert_alpha()
+        image = pygame.transform.scale(image, (tile_size, 2*tile_size))
+        chef_pictures[key] = image
+    return chef_pictures
+
 def load_kitchen(layout):
 
     pictures = load_pictures(PICTURE_FILES)
     overlays = load_pictures(OVERLAY_FILES)
+    chef_pictures = load_chefs(CHEF_FILES)
 
     picture_at = {}
     for (r, c), tile in layout.tile_at.items():
@@ -118,7 +140,7 @@ def load_kitchen(layout):
         if picture is not None:
             picture_at[(r,c)] = picture
 
-    return picture_at, overlays
+    return picture_at, overlays, chef_pictures
 
 def station_status(station):
     if isinstance(station, stations.Blender):
@@ -127,7 +149,7 @@ def station_status(station):
         else:
             return "empty"
 
-def draw(screen, state, picture_at, overlays):
+def draw(screen, state, picture_at, overlays, chef_pictures):
 
     for (r,c), tile in state.layout.tile_at.items():
         tile_pos = [c*tile_size, r*tile_size, tile_size, tile_size]
@@ -141,3 +163,11 @@ def draw(screen, state, picture_at, overlays):
         picture = overlays.get((tile, station_status(station)))
         if picture is not None:
             screen.blit(picture, (c*tile_size, r*tile_size))
+
+    for row in range(state.layout.height):
+        for chef in state.chefs:
+            r, c = chef.pos
+            if r == row:
+                picture = chef_pictures.get((chef.number, chef.facing))
+                if picture is not None:
+                    screen.blit(picture, (c*tile_size, (r - 1)*tile_size))

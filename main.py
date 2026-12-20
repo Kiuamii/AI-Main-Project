@@ -25,7 +25,7 @@ def main():
 # Screen opens window on computer that is the size of the amount of tiles (200px per tile)
     screen = pygame.display.set_mode((state.layout.width * tile_size, state.layout.height * tile_size))
     agents = [Player(), Dud()]
-    picture_at, overlays = load_kitchen(state.layout)
+    picture_at, overlays, chef_pictures = load_kitchen(state.layout)
 
 # Pygame clock takes care of framerate, uses clock.tick(), is NOT the same as game logic tick
     clock = pygame.time.Clock()
@@ -53,7 +53,7 @@ def main():
                 pending_action = Action.WAIT
             
 
-        draw(screen, state, picture_at, overlays)
+        draw(screen, state, picture_at, overlays, chef_pictures)
 
         pygame.display.flip() #Actually renders stuff
 
