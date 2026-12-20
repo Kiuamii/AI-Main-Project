@@ -47,7 +47,7 @@ def main():
                 if action is not None:
                     pending_action = action
 
-            elif event.type == pygame.TICK_EVENT:
+            elif event.type == TICK_EVENT:
                 progress (state, [pending_action, Action.WAIT])
                 pending_action = Action.WAIT
             
