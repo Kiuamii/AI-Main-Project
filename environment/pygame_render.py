@@ -10,6 +10,8 @@ PICTURE_FILES = {
     (Tile.COUNTER, "front"): "assets/counter_front.png",
     (Tile.BLENDER, "full"): "assets/blender_full.png",
     (Tile.BLENDER, "plain"): "assets/blender_empty.png",
+    (Tile.STOVE, "plain"): "assets/stove.png",
+    (Tile.STOVE, "front"): "assets/stove_front.png",
 }
 
 FALLBACK_COLOUR = {
