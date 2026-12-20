@@ -18,34 +18,34 @@ from environment.state import Chef
 tile_size = 128
 
 PICTURE_FILES = {
-    (Tile.FLOOR, "plain"): "assets/floor.png",
-    (Tile.COUNTER, "plain"): "assets/counter.png",
-    (Tile.COUNTER, "front"): "assets/counter_front.png",
-    (Tile.STOVE, "plain"): "assets/stove.png",
-    (Tile.STOVE, "front"): "assets/stove_front.png",
-    (Tile.TOMATO, "plain"): "assets/tomato.png",
-    (Tile.BREAD, "plain"): "assets/bread.png",
-    (Tile.MEAT, "plain"): "assets/meat.png",
-    (Tile.WINDOW, "plain"): "assets/window.png",
-    (Tile.WINDOW, "front"): "assets/window_front.png",
-    (Tile.PLATE, "plain"): "assets/plate.png",
-    (Tile.PLATE, "front"): "assets/plate_front.png"
+    (Tile.FLOOR, "plain"): "assets/station/floor.png",
+    (Tile.COUNTER, "plain"): "assets/station/counter.png",
+    (Tile.COUNTER, "front"): "assets/station/counter_front.png",
+    (Tile.STOVE, "plain"): "assets/station/stove.png",
+    (Tile.STOVE, "front"): "assets/station/stove_front.png",
+    (Tile.TOMATO, "plain"): "assets/station/tomato.png",
+    (Tile.BREAD, "plain"): "assets/station/bread.png",
+    (Tile.MEAT, "plain"): "assets/station/meat.png",
+    (Tile.WINDOW, "plain"): "assets/station/window.png",
+    (Tile.WINDOW, "front"): "assets/station/window_front.png",
+    (Tile.PLATE, "plain"): "assets/station/plate.png",
+    (Tile.PLATE, "front"): "assets/station/plate_front.png"
 }
 
 CHEF_FILES = {
-    (1, Action.UP):    "assets/chef1_up.png",
-    (1, Action.DOWN):  "assets/chef1_down.png",
-    (1, Action.LEFT):  "assets/chef1_left.png",
-    (1, Action.RIGHT): "assets/chef1_right.png",
-    (2, Action.UP):    "assets/chef2_up.png",
-    (2, Action.DOWN):  "assets/chef2_down.png",
-    (2, Action.LEFT):  "assets/chef2_left.png",
-    (2, Action.RIGHT): "assets/chef2_right.png",
+    (1, Action.UP):    "assets/chef/base/chef1_up.png",
+    (1, Action.DOWN):  "assets/chef/base/chef1_down.png",
+    (1, Action.LEFT):  "assets/chef/base/chef1_left.png",
+    (1, Action.RIGHT): "assets/chef/base/chef1_right.png",
+    (2, Action.UP):    "assets/chef/base/chef2_up.png",
+    (2, Action.DOWN):  "assets/chef/base/chef2_down.png",
+    (2, Action.LEFT):  "assets/chef/base/chef2_left.png",
+    (2, Action.RIGHT): "assets/chef/base/chef2_right.png",
 }
 
 OVERLAY_FILES = {
-    (Tile.BLENDER, "full"): "assets/blender_full.png",
-    (Tile.BLENDER, "empty"): "assets/blender_empty.png",
+    (Tile.BLENDER, "full"): "assets/station/blender_full.png",
+    (Tile.BLENDER, "empty"): "assets/station/blender_empty.png",
 }
 
 ON_COUNTER = {Tile.BLENDER}
