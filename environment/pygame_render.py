@@ -3,22 +3,27 @@ from environment.layout import Tile
 from environment.actions import MOVES, Action
 from environment import stations
 
+######################################################################
+# VARIABLE DEFINITIONS:
+# tile_size : Size of one tile is 128px, pixel art is drawn of 16x16 canvas.
+# PICTURE_FILES : Contains all pixel art pngs that do NOT update during program.
+# OVERLAY_FILES : Contains all pixel art pngs that will update during program.
+# ON_COUNTER : Contains tiles that will be placed on a counter
+#              (items/stations that do not take up full tile).
+# FALLBACK_COLOR : If no pixel art png exists for tile, fallback to flat color.
+######################################################################
+
 tile_size = 128
 
 PICTURE_FILES = {
     (Tile.FLOOR, "plain"): "assets/floor.png",
     (Tile.COUNTER, "plain"): "assets/counter.png",
     (Tile.COUNTER, "front"): "assets/counter_front.png",
-    (Tile.BLENDER, "plain"): "assets/blender_full.png",
-    (Tile.BLENDER, "empty"): "assets/blender_empty.png",
     (Tile.STOVE, "plain"): "assets/stove.png",
     (Tile.STOVE, "front"): "assets/stove_front.png",
     (Tile.TOMATO, "plain"): "assets/tomato.png",
-    (Tile.TOMATO, "front"): "assets/tomato.png",
     (Tile.BREAD, "plain"): "assets/bread.png",
-    (Tile.BREAD, "front"): "assets/bread.png",
     (Tile.MEAT, "plain"): "assets/meat.png",
-    (Tile.MEAT, "front"): "assets/meat.png",
     (Tile.WINDOW, "plain"): "assets/window.png",
     (Tile.WINDOW, "front"): "assets/window_front.png",
     (Tile.PLATE, "plain"): "assets/plate.png",
@@ -32,7 +37,7 @@ OVERLAY_FILES = {
 
 ON_COUNTER = {Tile.BLENDER}
 
-FALLBACK_COLOUR = {
+FALLBACK_COLOR = {
     Tile.FLOOR:    (117, 96, 69),
     Tile.COUNTER:  (61, 60, 58),
     Tile.TOMATO:   (199, 20, 38),
@@ -44,6 +49,28 @@ FALLBACK_COLOUR = {
     Tile.TRASHCAN: (34, 35, 36),
     Tile.STOVE:    (69, 71, 74),
 }
+
+######################################################################
+# FUNCTION DEFINITIONS:
+# floor_is : Some counter tiles should have visible legs from an above perspective.
+#            The function checks every tile in MOVES directions, UP, DOWN, LEFT, RIGHT,
+#            and stores the directions where each tile has FLOOR around it. If there is
+#            FLOOR below a counter, counter should be in "front" style.
+# load_pictures : Takes pixel art pngs, loads and scales them to correct tile size.
+#                 Processed pictures are placed into a new dictionary where the keys are
+#                 the same as in the input dictionary and values are the original
+#                 pngs properly scaled.
+#                 
+# load_kitchen : Decides which style of tile to load depending on tiles around it and
+#                if it stands of a counter or not.
+# station_status : Reads the status of stations that update during runtime and decides
+#                  which style of tile to use.
+# draw : Draws every tile in the following order:
+#        1. Tiles that do not change during runtime.
+#        2. Stations that update during runtime, e.g. Blender, stove.
+#        3. Chefs.
+#        4. Interactable items.
+######################################################################
 
 def floor_is(layout, pos):
     floor_around = []
@@ -107,7 +134,7 @@ def draw(screen, state, picture_at, overlays):
         if (r,c) in picture_at:
             screen.blit(picture_at[(r,c)], tile_pos)
         else:
-            pygame.draw.rect(screen, FALLBACK_COLOUR.get(tile), tile_pos)
+            pygame.draw.rect(screen, FALLBACK_COLOR.get(tile), tile_pos)
 
     for (r,c), station in state.station_at.items():
         tile = state.layout.tile_at[(r,c)]
