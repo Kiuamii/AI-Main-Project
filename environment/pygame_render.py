@@ -1,14 +1,22 @@
 import pygame
 from environment.layout import Tile
+from environment.actions import MOVES
 
 tile_size = 128
+kitchen_loaded = 0
 # font = pygame.font.Font(None, size=30)
 
-def floor_is(state):
-    for (r, c), tile in state.layout.tile_at.items():
-        tile_pos = [c*tile_size, r*tile_size, tile_size, tile_size]
+def floor_is(layout, pos):
+    floor_around = []
+    for dr, dc in MOVES.items():
+        neighbor = (dr + pos[0], dc + pos[1])
+        if layout.tile_at.get(neighbor) == Tile.FLOOR:
+            floor_around.append((dr, dc))
+    return floor_around
+
         
 def load_kitchen(screen, state):
+
     for (r, c), tile in state.layout.tile_at.items():
         tile_pos = [c*tile_size, r*tile_size, tile_size, tile_size]
 
@@ -43,14 +51,20 @@ def load_kitchen(screen, state):
             case Tile.STOVE:
                 pygame.draw.rect(screen, (69, 71, 74), tile_pos)
 
+    kitchen_loaded = 1
+    return kitchen_loaded
 
-def draw(screen, state):
+
+def draw(screen, state, kitchen_loaded):
+
+    if kitchen_loaded == 0:
+        load_kitchen(screen, state)
 
     for (r, c), plate in state.layout.tile_at.items():
         plate_pos = [c*tile_size, r*tile_size, tile_size, tile_size]
 
-        plate = pygame.image.load("assets/plate.png").convert_alpha() # DOES NOT EXIST YET
-        plate_img = pygame.transform.scale(plate, (tile_size, tile_size))
+      #  plate = pygame.image.load("assets/plate.png").convert_alpha() # DOES NOT EXIST YET
+      #  plate_img = pygame.transform.scale(plate, (tile_size, tile_size))
 
         if plate == Tile.PLATE:
                 pygame.draw.rect(screen, (225, 237, 252), plate_pos)

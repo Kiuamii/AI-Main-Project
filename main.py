@@ -1,6 +1,6 @@
 from environment.layout import load_layout
 from environment.state import new_game
-from environment.pygame_render import draw, tile_size
+from environment.pygame_render import draw, tile_size, kitchen_loaded
 from environment.game import progress
 from environment.actions import Action, MOVES
 from agent.player import Player, Dud
@@ -52,7 +52,7 @@ def main():
                 pending_action = Action.WAIT
             
 
-        draw(screen, state)
+        draw(screen, state, kitchen_loaded)
 
         pygame.display.flip() #Actually renders stuff
 
