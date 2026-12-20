@@ -1,10 +1,10 @@
-import pytest
 from environment import pygame_render
-from environment import layout
+from environment.layout import load_layout
+from environment.actions import Action
 
-def test_floor_is_returns_floor_coordinates_around_tile():
-    layout = layout.new_game(load_layout("open"))
-    tile_coordinates = (2,2)
-    floor_around = pygame_render.floor_is(layout, tile_coordinates)
 
-    assert floor_around == {(1, 2), (2, 1)}
+def test_floor_is_finds_floor_above_and_left_of_island_corner():
+    layout = load_layout("open")
+    floor_around = pygame_render.floor_is(layout, (2, 2))
+
+    assert floor_around == [Action.UP, Action.LEFT]
