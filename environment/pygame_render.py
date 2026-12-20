@@ -9,7 +9,8 @@ from environment import items
 # VARIABLE DEFINITIONS:
 # tile_size : Size of one tile is 128px, pixel art is drawn of 16x16 canvas.
 # PICTURE_FILES : Contains all pixel art pngs that do NOT update during program.
-# CHEF_FILES : Contains all pixel art pngs in direction chef is facing.
+# CHEF_FILES : Contains all pixel art pngs in direction chef is facing including
+#              what the chef is holding at the moment.
 # OVERLAY_FILES : Contains all pixel art pngs that will update during program.
 # ON_COUNTER : Contains tiles that will be placed on a counter
 #              (items/stations that do not take up full tile).
@@ -34,31 +35,31 @@ PICTURE_FILES = {
 }
 
 CHEF_FILES = {
-    (1, Action.UP, "nothing"):    "assets/chef/base/chef1_up.png",
-    (1, Action.DOWN, "nothing"):  "assets/chef/base/chef1_down.png",
-    (1, Action.LEFT, "nothing"):  "assets/chef/base/chef1_left.png",
+    (1, Action.UP, "nothing"): "assets/chef/base/chef1_up.png",
+    (1, Action.DOWN, "nothing"): "assets/chef/base/chef1_down.png",
+    (1, Action.LEFT, "nothing"): "assets/chef/base/chef1_left.png",
     (1, Action.RIGHT, "nothing"): "assets/chef/base/chef1_right.png",
 
-    (2, Action.UP, "nothing"):    "assets/chef/base/chef2_up.png",
-    (2, Action.DOWN, "nothing"):  "assets/chef/base/chef2_down.png",
-    (2, Action.LEFT, "nothing"):  "assets/chef/base/chef2_left.png",
+    (2, Action.UP, "nothing"): "assets/chef/base/chef2_up.png",
+    (2, Action.DOWN, "nothing"): "assets/chef/base/chef2_down.png",
+    (2, Action.LEFT, "nothing"): "assets/chef/base/chef2_left.png",
     (2, Action.RIGHT, "nothing"): "assets/chef/base/chef2_right.png",
 
-    (1, Action.UP, "holding"):    "assets/chef/holding/chef1_up_hold.png",
-    (2, Action.UP, "holding"):    "assets/chef/holding/chef2_up_hold.png",
+    (1, Action.UP, "holding"): "assets/chef/holding/chef1_up_hold.png",
+    (2, Action.UP, "holding"): "assets/chef/holding/chef2_up_hold.png",
 
-    (1, Action.DOWN, "tomato"):  "assets/chef/holding/tomato/chef1_down_tomato.png",
-    (1, Action.LEFT, "tomato"):  "assets/chef/holding/tomato/chef1_left_tomato.png",
+    (1, Action.DOWN, "tomato"): "assets/chef/holding/tomato/chef1_down_tomato.png",
+    (1, Action.LEFT, "tomato"): "assets/chef/holding/tomato/chef1_left_tomato.png",
     (1, Action.RIGHT, "tomato"): "assets/chef/holding/tomato/chef1_right_tomato.png",
-    (2, Action.DOWN, "tomato"):  "assets/chef/holding/tomato/chef2_down_tomato.png",
-    (2, Action.LEFT, "tomato"):  "assets/chef/holding/tomato/chef2_left_tomato.png",
+    (2, Action.DOWN, "tomato"): "assets/chef/holding/tomato/chef2_down_tomato.png",
+    (2, Action.LEFT, "tomato"): "assets/chef/holding/tomato/chef2_left_tomato.png",
     (2, Action.RIGHT, "tomato"): "assets/chef/holding/tomato/chef2_right_tomato.png",
 
-    (1, Action.DOWN, "bread"):  "assets/chef/holding/bread/chef1_down_bread.png",
-    (1, Action.LEFT, "bread"):  "assets/chef/holding/bread/chef1_left_bread.png",
+    (1, Action.DOWN, "bread"): "assets/chef/holding/bread/chef1_down_bread.png",
+    (1, Action.LEFT, "bread"): "assets/chef/holding/bread/chef1_left_bread.png",
     (1, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef1_right_bread.png",
-    (2, Action.DOWN, "bread"):  "assets/chef/holding/bread/chef2_down_bread.png",
-    (2, Action.LEFT, "bread"):  "assets/chef/holding/bread/chef2_left_bread.png",
+    (2, Action.DOWN, "bread"): "assets/chef/holding/bread/chef2_down_bread.png",
+    (2, Action.LEFT, "bread"): "assets/chef/holding/bread/chef2_left_bread.png",
     (2, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef2_right_bread.png"
 }
 
@@ -170,16 +171,18 @@ def station_status(station):
 
 def holding_status(chef):
     item = chef.holding
-    if item == None:
+
+    if item is None:
         return "nothing"
-    if item == isinstance(item, items.Tomato):
+    if isinstance(item, items.Tomato):
         return "tomato"
-    if item == isinstance(item, items.Tomato):
+    if isinstance(item, items.Bread):
         return "bread"
-    if item == isinstance(item, items.Tomato):
+    if isinstance(item, items.Tomato):
         return "meat"
-    if item == isinstance(item, items.Tomato):
+    if isinstance(item, items.Tomato):
         return "plate"
+    return "holding"
 
 def draw(screen, state, picture_at, overlays, chef_pictures):
 
@@ -200,6 +203,15 @@ def draw(screen, state, picture_at, overlays, chef_pictures):
         for chef in state.chefs:
             r, c = chef.pos
             if r == row:
-                picture = chef_pictures.get((chef.number, chef.facing, holding_status(chef)))
+                what_holding = holding_status(chef)
+                picture = chef_pictures.get((chef.number, chef.facing, what_holding))
+                if picture is None:
+                    picture = chef_pictures.get((chef.number, chef.facing, "holding"))
+                if picture is None:
+                    picture = chef_pictures.get((chef.number, chef.facing, "nothing"))
+
                 if picture is not None:
                     screen.blit(picture, (c*tile_size, (r - 1)*tile_size))
+                else:
+                    center = (c*tile_size + tile_size // 2, r*tile_size + tile_size // 2)
+                    pygame.draw.circle(screen, (255, 255, 255), center, tile_size // 3)
