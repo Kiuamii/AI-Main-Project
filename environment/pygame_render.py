@@ -1,16 +1,22 @@
 import pygame
 from environment.layout import Tile
 
-tile_size = 100
+tile_size = 128
 # font = pygame.font.Font(None, size=30)
 
-def draw(screen, state):
-
+def floor_is(state):
+    for (r, c), tile in state.layout.tile_at.items():
+        tile_pos = [c*tile_size, r*tile_size, tile_size, tile_size]
+        
+def load_kitchen(screen, state):
     for (r, c), tile in state.layout.tile_at.items():
         tile_pos = [c*tile_size, r*tile_size, tile_size, tile_size]
 
         floor = pygame.image.load("assets/floor.png").convert_alpha()
         floor_img = pygame.transform.scale(floor, (tile_size, tile_size))
+
+        counter = pygame.image.load("assets/counter.png").convert_alpha()
+        counter_img = pygame.transform.scale(counter, (tile_size, tile_size))
 
         match tile:
             case Tile.FLOOR:
@@ -19,6 +25,7 @@ def draw(screen, state):
 
             case Tile.COUNTER:
                 pygame.draw.rect(screen, (61, 60, 58), tile_pos)
+                screen.blit(counter_img, tile_pos)
             case Tile.TOMATO:
                 pygame.draw.rect(screen, (199, 20, 38), tile_pos)
             case Tile.MEAT:
@@ -35,3 +42,15 @@ def draw(screen, state):
                 pygame.draw.rect(screen, (34, 35, 36), tile_pos)
             case Tile.STOVE:
                 pygame.draw.rect(screen, (69, 71, 74), tile_pos)
+
+
+def draw(screen, state):
+
+    for (r, c), plate in state.layout.tile_at.items():
+        plate_pos = [c*tile_size, r*tile_size, tile_size, tile_size]
+
+        plate = pygame.image.load("assets/plate.png").convert_alpha() # DOES NOT EXIST YET
+        plate_img = pygame.transform.scale(plate, (tile_size, tile_size))
+
+        if plate == Tile.PLATE:
+                pygame.draw.rect(screen, (225, 237, 252), plate_pos)
