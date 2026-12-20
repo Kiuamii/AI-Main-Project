@@ -3,6 +3,7 @@ from environment.layout import Tile
 from environment.actions import MOVES, Action
 from environment import stations
 from environment.state import Chef
+from environment import items
 
 ######################################################################
 # VARIABLE DEFINITIONS:
@@ -33,14 +34,32 @@ PICTURE_FILES = {
 }
 
 CHEF_FILES = {
-    (1, Action.UP):    "assets/chef/base/chef1_up.png",
-    (1, Action.DOWN):  "assets/chef/base/chef1_down.png",
-    (1, Action.LEFT):  "assets/chef/base/chef1_left.png",
-    (1, Action.RIGHT): "assets/chef/base/chef1_right.png",
-    (2, Action.UP):    "assets/chef/base/chef2_up.png",
-    (2, Action.DOWN):  "assets/chef/base/chef2_down.png",
-    (2, Action.LEFT):  "assets/chef/base/chef2_left.png",
-    (2, Action.RIGHT): "assets/chef/base/chef2_right.png",
+    (1, Action.UP, "nothing"):    "assets/chef/base/chef1_up.png",
+    (1, Action.DOWN, "nothing"):  "assets/chef/base/chef1_down.png",
+    (1, Action.LEFT, "nothing"):  "assets/chef/base/chef1_left.png",
+    (1, Action.RIGHT, "nothing"): "assets/chef/base/chef1_right.png",
+
+    (2, Action.UP, "nothing"):    "assets/chef/base/chef2_up.png",
+    (2, Action.DOWN, "nothing"):  "assets/chef/base/chef2_down.png",
+    (2, Action.LEFT, "nothing"):  "assets/chef/base/chef2_left.png",
+    (2, Action.RIGHT, "nothing"): "assets/chef/base/chef2_right.png",
+
+    (1, Action.UP, "holding"):    "assets/chef/holding/chef1_up_hold.png",
+    (2, Action.UP, "holding"):    "assets/chef/holding/chef2_up_hold.png",
+
+    (1, Action.DOWN, "tomato"):  "assets/chef/holding/tomato/chef1_down_tomato.png",
+    (1, Action.LEFT, "tomato"):  "assets/chef/holding/tomato/chef1_left_tomato.png",
+    (1, Action.RIGHT, "tomato"): "assets/chef/holding/tomato/chef1_right_tomato.png",
+    (2, Action.DOWN, "tomato"):  "assets/chef/holding/tomato/chef2_down_tomato.png",
+    (2, Action.LEFT, "tomato"):  "assets/chef/holding/tomato/chef2_left_tomato.png",
+    (2, Action.RIGHT, "tomato"): "assets/chef/holding/tomato/chef2_right_tomato.png",
+
+    (1, Action.DOWN, "bread"):  "assets/chef/holding/bread/chef1_down_bread.png",
+    (1, Action.LEFT, "bread"):  "assets/chef/holding/bread/chef1_left_bread.png",
+    (1, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef1_right_bread.png",
+    (2, Action.DOWN, "bread"):  "assets/chef/holding/bread/chef2_down_bread.png",
+    (2, Action.LEFT, "bread"):  "assets/chef/holding/bread/chef2_left_bread.png",
+    (2, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef2_right_bread.png"
 }
 
 OVERLAY_FILES = {
@@ -73,7 +92,7 @@ FALLBACK_COLOR = {
 #                 Processed pictures are placed into a new dictionary where the keys are
 #                 the same as in the input dictionary and values are the original
 #                 pngs properly scaled.
-#                 
+# load_chefs : Same as load_pictures for chef images        
 # load_kitchen : Decides which style of tile to load depending on tiles around it and
 #                if it stands of a counter or not.
 # station_status : Reads the status of stations that update during runtime and decides
@@ -149,6 +168,19 @@ def station_status(station):
         else:
             return "empty"
 
+def holding_status(chef):
+    item = chef.holding
+    if item == None:
+        return "nothing"
+    if item == isinstance(item, items.Tomato):
+        return "tomato"
+    if item == isinstance(item, items.Tomato):
+        return "bread"
+    if item == isinstance(item, items.Tomato):
+        return "meat"
+    if item == isinstance(item, items.Tomato):
+        return "plate"
+
 def draw(screen, state, picture_at, overlays, chef_pictures):
 
     for (r,c), tile in state.layout.tile_at.items():
@@ -168,6 +200,6 @@ def draw(screen, state, picture_at, overlays, chef_pictures):
         for chef in state.chefs:
             r, c = chef.pos
             if r == row:
-                picture = chef_pictures.get((chef.number, chef.facing))
+                picture = chef_pictures.get((chef.number, chef.facing, holding_status(chef)))
                 if picture is not None:
                     screen.blit(picture, (c*tile_size, (r - 1)*tile_size))
