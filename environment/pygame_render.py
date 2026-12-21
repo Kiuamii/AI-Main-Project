@@ -45,21 +45,18 @@ CHEF_FILES = {
     (2, Action.DOWN, "nothing"): "assets/chef/base/chef2_down.png",
     (2, Action.LEFT, "nothing"): "assets/chef/base/chef2_left.png",
     (2, Action.RIGHT, "nothing"): "assets/chef/base/chef2_right.png",
-    #############################################################
 
-    ############# HOLDING LOOKING UP ##################################
+    ############# HOLDING ANYTHING, LOOKING UP (item hidden) ##############
     (1, Action.UP, "holding"): "assets/chef/holding/chef1_up_hold.png",
     (2, Action.UP, "holding"): "assets/chef/holding/chef2_up_hold.png",
-    ###################################################################
 
     ############# HOLDING RAW TOMATO ##################################
-    (1, Action.DOWN, "tomato"): "assets/chef/holding/tomato/chef1_down_tomato.png",
-    (1, Action.LEFT, "tomato"): "assets/chef/holding/tomato/chef1_left_tomato.png",
-    (1, Action.RIGHT, "tomato"): "assets/chef/holding/tomato/chef1_right_tomato.png",
-    (2, Action.DOWN, "tomato"): "assets/chef/holding/tomato/chef2_down_tomato.png",
-    (2, Action.LEFT, "tomato"): "assets/chef/holding/tomato/chef2_left_tomato.png",
-    (2, Action.RIGHT, "tomato"): "assets/chef/holding/tomato/chef2_right_tomato.png",
-    ####################################################################
+    (1, Action.DOWN, "tomato_raw"): "assets/chef/holding/tomato/chef1_down_tomato.png",
+    (1, Action.LEFT, "tomato_raw"): "assets/chef/holding/tomato/chef1_left_tomato.png",
+    (1, Action.RIGHT, "tomato_raw"): "assets/chef/holding/tomato/chef1_right_tomato.png",
+    (2, Action.DOWN, "tomato_raw"): "assets/chef/holding/tomato/chef2_down_tomato.png",
+    (2, Action.LEFT, "tomato_raw"): "assets/chef/holding/tomato/chef2_left_tomato.png",
+    (2, Action.RIGHT, "tomato_raw"): "assets/chef/holding/tomato/chef2_right_tomato.png",
 
     ############# HOLDING BREAD ##################################
     (1, Action.DOWN, "bread"): "assets/chef/holding/bread/chef1_down_bread.png",
@@ -68,78 +65,47 @@ CHEF_FILES = {
     (2, Action.DOWN, "bread"): "assets/chef/holding/bread/chef2_down_bread.png",
     (2, Action.LEFT, "bread"): "assets/chef/holding/bread/chef2_left_bread.png",
     (2, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef2_right_bread.png",
-    ##################################################################
 
     ############# HOLDING RAW MEAT ##################################
-    (1, Action.DOWN, "meat"): "assets/chef/holding/bread/chef1_down_bread.png",
-    (1, Action.LEFT, "meat"): "assets/chef/holding/bread/chef1_left_bread.png",
-    (1, Action.RIGHT, "meat"): "assets/chef/holding/bread/chef1_right_bread.png",
-    (2, Action.DOWN, "meat"): "assets/chef/holding/bread/chef2_down_bread.png",
-    (2, Action.LEFT, "meat"): "assets/chef/holding/bread/chef2_left_bread.png",
-    (2, Action.RIGHT, "meat"): "assets/chef/holding/bread/chef2_right_bread.png",
-    ###################################################################
+    (1, Action.DOWN, "meat_raw"): "assets/chef/holding/meat/chef1_down_meat.png",
+    (1, Action.LEFT, "meat_raw"): "assets/chef/holding/meat/chef1_left_meat.png",
+    (1, Action.RIGHT, "meat_raw"): "assets/chef/holding/meat/chef1_right_meat.png",
+  # (2, Action.DOWN, "meat_raw"): "assets/chef/holding/meat/chef2_down_meat.png",
+  # (2, Action.LEFT, "meat_raw"): "assets/chef/holding/meat/chef2_left_meat.png",
+  # (2, Action.RIGHT, "meat_raw"): "assets/chef/holding/meat/chef2_right_meat.png",
 
-    ############# HOLDING PLATE ##################################
-    (1, Action.DOWN, "plate"): "assets/chef/holding/bread/chef1_down_bread.png",
-    (1, Action.LEFT, "plate"): "assets/chef/holding/bread/chef1_left_bread.png",
-    (1, Action.RIGHT, "plate"): "assets/chef/holding/bread/chef1_right_bread.png",
-    (2, Action.DOWN, "plate"): "assets/chef/holding/bread/chef2_down_bread.png",
-    (2, Action.LEFT, "plate"): "assets/chef/holding/bread/chef2_left_bread.png",
-    (2, Action.RIGHT, "plate"): "assets/chef/holding/bread/chef2_right_bread.png",
-    ##################################################################
+    ############# HOLDING EMPTY PLATE ##################################
+    (1, Action.DOWN, "plate"): "assets/chef/holding/plate/chef1_down_plate.png",
+    (1, Action.LEFT, "plate"): "assets/chef/holding/plate/chef1_left_plate.png",
+    (1, Action.RIGHT, "plate"): "assets/chef/holding/plate/chef1_right_plate.png",
+  # (2, Action.DOWN, "plate"): "assets/chef/holding/plate/chef2_down_plate.png",
+  # (2, Action.LEFT, "plate"): "assets/chef/holding/plate/chef2_left_plate.png",
+  # (2, Action.RIGHT, "plate"): "assets/chef/holding/plate/chef2_right_plate.png",
 
     ############# HOLDING PLATED SOUP ##################################
-    (1, Action.DOWN, "plate_soup"): "assets/chef/holding/bread/chef1_down_bread.png",
-    (1, Action.LEFT, "plate_soup"): "assets/chef/holding/bread/chef1_left_bread.png",
-    (1, Action.RIGHT, "plate_soup"): "assets/chef/holding/bread/chef1_right_bread.png",
-    (2, Action.DOWN, "plate_soup"): "assets/chef/holding/bread/chef2_down_bread.png",
-    (2, Action.LEFT, "plate_soup"): "assets/chef/holding/bread/chef2_left_bread.png",
-    (2, Action.RIGHT, "plate_soup"): "assets/chef/holding/bread/chef2_right_bread.png",
+    (1, Action.DOWN, "plate_soup"): "assets/chef/holding/plate_soup/chef1_down_plate_soup.png",
+    (1, Action.LEFT, "plate_soup"): "assets/chef/holding/plate_soup/chef1_left_plate_soup.png",
+    (1, Action.RIGHT, "plate_soup"): "assets/chef/holding/plate_soup/chef1_right_plate_soup.png",
+  # (2, Action.DOWN, "plate_soup"): "assets/chef/holding/plate_soup/chef2_down_plate_soup.png",
+  # (2, Action.LEFT, "plate_soup"): "assets/chef/holding/plate_soup/chef2_left_plate_soup.png",
+  # (2, Action.RIGHT, "plate_soup"): "assets/chef/holding/plate_soup/chef2_right_plate_soup.png",
 
     ############# HOLDING PLATED BREAD ##################################
-    (1, Action.DOWN, "plate_bread"): "assets/chef/holding/bread/chef1_down_bread.png",
-    (1, Action.LEFT, "plate_bread"): "assets/chef/holding/bread/chef1_left_bread.png",
-    (1, Action.RIGHT, "plate_bread"): "assets/chef/holding/bread/chef1_right_bread.png",
-    (2, Action.DOWN, "plate_bread"): "assets/chef/holding/bread/chef2_down_bread.png",
-    (2, Action.LEFT, "plate_bread"): "assets/chef/holding/bread/chef2_left_bread.png",
-    (2, Action.RIGHT, "plate_bread"): "assets/chef/holding/bread/chef2_right_bread.png",
+    (1, Action.DOWN, "plate_bread"): "assets/chef/holding/plate_bread/chef1_down_plate_bread.png",
+    (1, Action.LEFT, "plate_bread"): "assets/chef/holding/plate_bread/chef1_left_plate_bread.png",
+    (1, Action.RIGHT, "plate_bread"): "assets/chef/holding/plate_bread/chef1_right_plate_bread.png",
+  # (2, Action.DOWN, "plate_bread"): "assets/chef/holding/plate_bread/chef2_down_plate_bread.png",
+  # (2, Action.LEFT, "plate_bread"): "assets/chef/holding/plate_bread/chef2_left_plate_bread.png",
+  # (2, Action.RIGHT, "plate_bread"): "assets/chef/holding/plate_bread/chef2_right_plate_bread.png",
 
     ############# HOLDING PLATED BURGER ##################################
-    (1, Action.DOWN, "plate_burger"): "assets/chef/holding/bread/chef1_down_bread.png",
-    (1, Action.LEFT, "plate_burger"): "assets/chef/holding/bread/chef1_left_bread.png",
-    (1, Action.RIGHT, "plate_burger"): "assets/chef/holding/bread/chef1_right_bread.png",
-    (2, Action.DOWN, "plate_burger"): "assets/chef/holding/bread/chef2_down_bread.png",
-    (2, Action.LEFT, "plate_burger"): "assets/chef/holding/bread/chef2_left_bread.png",
-    (2, Action.RIGHT, "plate_burger"): "assets/chef/holding/bread/chef2_right_bread.png",
-
-    ############# HOLDING PLATED BURGER ##################################
-    (1, Action.DOWN, "bread"): "assets/chef/holding/bread/chef1_down_bread.png",
-    (1, Action.LEFT, "bread"): "assets/chef/holding/bread/chef1_left_bread.png",
-    (1, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef1_right_bread.png",
-    (2, Action.DOWN, "bread"): "assets/chef/holding/bread/chef2_down_bread.png",
-    (2, Action.LEFT, "bread"): "assets/chef/holding/bread/chef2_left_bread.png",
-    (2, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef2_right_bread.png",
-
-    (1, Action.DOWN, "bread"): "assets/chef/holding/bread/chef1_down_bread.png",
-    (1, Action.LEFT, "bread"): "assets/chef/holding/bread/chef1_left_bread.png",
-    (1, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef1_right_bread.png",
-    (2, Action.DOWN, "bread"): "assets/chef/holding/bread/chef2_down_bread.png",
-    (2, Action.LEFT, "bread"): "assets/chef/holding/bread/chef2_left_bread.png",
-    (2, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef2_right_bread.png",
-
-    (1, Action.DOWN, "bread"): "assets/chef/holding/bread/chef1_down_bread.png",
-    (1, Action.LEFT, "bread"): "assets/chef/holding/bread/chef1_left_bread.png",
-    (1, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef1_right_bread.png",
-    (2, Action.DOWN, "bread"): "assets/chef/holding/bread/chef2_down_bread.png",
-    (2, Action.LEFT, "bread"): "assets/chef/holding/bread/chef2_left_bread.png",
-    (2, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef2_right_bread.png",
-
-    (1, Action.DOWN, "bread"): "assets/chef/holding/bread/chef1_down_bread.png",
-    (1, Action.LEFT, "bread"): "assets/chef/holding/bread/chef1_left_bread.png",
-    (1, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef1_right_bread.png",
-    (2, Action.DOWN, "bread"): "assets/chef/holding/bread/chef2_down_bread.png",
-    (2, Action.LEFT, "bread"): "assets/chef/holding/bread/chef2_left_bread.png",
-    (2, Action.RIGHT, "bread"): "assets/chef/holding/bread/chef2_right_bread.png"
+    # placeholder: uses the plated-bread pictures until the burger pictures exist
+    (1, Action.DOWN, "plate_burger"): "assets/chef/holding/plate_burger/chef1_down_plate_burger.png",
+    (1, Action.LEFT, "plate_burger"): "assets/chef/holding/plate_burger/chef1_left_plate_burger.png",
+    (1, Action.RIGHT, "plate_burger"): "assets/chef/holding/plate_burger/chef1_right_plate_burger.png",
+  # (2, Action.DOWN, "plate_burger"): "assets/chef/holding/plate_bread/chef2_down_plate_bread.png",
+  # (2, Action.LEFT, "plate_burger"): "assets/chef/holding/plate_bread/chef2_left_plate_bread.png",
+  # (2, Action.RIGHT, "plate_burger"): "assets/chef/holding/plate_bread/chef2_right_plate_bread.png",
 }
 
 
@@ -266,36 +232,9 @@ def station_status(station):
             return "empty"
 
 def holding_status(chef):
-    item = chef.holding
-
-    if item is None:
+    if chef.holding is None:
         return "nothing"
-    if isinstance(item, items.Tomato):
-        for state in items.Tomato.STATES:
-            if state == "raw":
-                return "tomato_raw"
-            elif state == "blended":
-                return "tomato_blended"
-            elif state == "cooked":
-                return "tomato_cooked"
-    if isinstance(item, items.Bread):
-        return "bread"
-    if isinstance(item, items.Meat):
-        for state in items.Meat.STATES:
-            if state == "raw":
-                return "meat_raw"
-            elif state == "cooked":
-                return "meat_cooked"
-    if isinstance(item, items.Plate):
-        if item.holding == [items.Bread, items.Meat]:
-            return "plate_burger"
-        if item.holding == [items.Tomato]:
-            return "plate_soup"
-        if item.holding == [items.Bread]:
-            return "plate_bread"
-        else:
-            return "plate"
-    return "holding"
+    return item_name(chef.holding)
 
 def plate_name(plate):
     kinds = {type(item) for item in plate.holding}
