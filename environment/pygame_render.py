@@ -70,42 +70,41 @@ CHEF_FILES = {
     (1, Action.DOWN, "meat_raw"): "assets/chef/holding/meat/chef1_down_meat.png",
     (1, Action.LEFT, "meat_raw"): "assets/chef/holding/meat/chef1_left_meat.png",
     (1, Action.RIGHT, "meat_raw"): "assets/chef/holding/meat/chef1_right_meat.png",
-  # (2, Action.DOWN, "meat_raw"): "assets/chef/holding/meat/chef2_down_meat.png",
-  # (2, Action.LEFT, "meat_raw"): "assets/chef/holding/meat/chef2_left_meat.png",
-  # (2, Action.RIGHT, "meat_raw"): "assets/chef/holding/meat/chef2_right_meat.png",
+    (2, Action.DOWN, "meat_raw"): "assets/chef/holding/meat/chef2_down_meat.png",
+    (2, Action.LEFT, "meat_raw"): "assets/chef/holding/meat/chef2_left_meat.png",
+    (2, Action.RIGHT, "meat_raw"): "assets/chef/holding/meat/chef2_right_meat.png",
 
     ############# HOLDING EMPTY PLATE ##################################
     (1, Action.DOWN, "plate"): "assets/chef/holding/plate/chef1_down_plate.png",
     (1, Action.LEFT, "plate"): "assets/chef/holding/plate/chef1_left_plate.png",
     (1, Action.RIGHT, "plate"): "assets/chef/holding/plate/chef1_right_plate.png",
-  # (2, Action.DOWN, "plate"): "assets/chef/holding/plate/chef2_down_plate.png",
-  # (2, Action.LEFT, "plate"): "assets/chef/holding/plate/chef2_left_plate.png",
-  # (2, Action.RIGHT, "plate"): "assets/chef/holding/plate/chef2_right_plate.png",
+    (2, Action.DOWN, "plate"): "assets/chef/holding/plate/chef2_down_plate.png",
+    (2, Action.LEFT, "plate"): "assets/chef/holding/plate/chef2_left_plate.png",
+    (2, Action.RIGHT, "plate"): "assets/chef/holding/plate/chef2_right_plate.png",
 
     ############# HOLDING PLATED SOUP ##################################
     (1, Action.DOWN, "plate_soup"): "assets/chef/holding/plate_soup/chef1_down_plate_soup.png",
     (1, Action.LEFT, "plate_soup"): "assets/chef/holding/plate_soup/chef1_left_plate_soup.png",
     (1, Action.RIGHT, "plate_soup"): "assets/chef/holding/plate_soup/chef1_right_plate_soup.png",
-  # (2, Action.DOWN, "plate_soup"): "assets/chef/holding/plate_soup/chef2_down_plate_soup.png",
-  # (2, Action.LEFT, "plate_soup"): "assets/chef/holding/plate_soup/chef2_left_plate_soup.png",
-  # (2, Action.RIGHT, "plate_soup"): "assets/chef/holding/plate_soup/chef2_right_plate_soup.png",
+    (2, Action.DOWN, "plate_soup"): "assets/chef/holding/plate_soup/chef2_down_plate_soup.png",
+    (2, Action.LEFT, "plate_soup"): "assets/chef/holding/plate_soup/chef2_left_plate_soup.png",
+    (2, Action.RIGHT, "plate_soup"): "assets/chef/holding/plate_soup/chef2_right_plate_soup.png",
 
     ############# HOLDING PLATED BREAD ##################################
     (1, Action.DOWN, "plate_bread"): "assets/chef/holding/plate_bread/chef1_down_plate_bread.png",
     (1, Action.LEFT, "plate_bread"): "assets/chef/holding/plate_bread/chef1_left_plate_bread.png",
     (1, Action.RIGHT, "plate_bread"): "assets/chef/holding/plate_bread/chef1_right_plate_bread.png",
-  # (2, Action.DOWN, "plate_bread"): "assets/chef/holding/plate_bread/chef2_down_plate_bread.png",
-  # (2, Action.LEFT, "plate_bread"): "assets/chef/holding/plate_bread/chef2_left_plate_bread.png",
-  # (2, Action.RIGHT, "plate_bread"): "assets/chef/holding/plate_bread/chef2_right_plate_bread.png",
+    (2, Action.DOWN, "plate_bread"): "assets/chef/holding/plate_bread/chef2_down_plate_bread.png",
+    (2, Action.LEFT, "plate_bread"): "assets/chef/holding/plate_bread/chef2_left_plate_bread.png",
+    (2, Action.RIGHT, "plate_bread"): "assets/chef/holding/plate_bread/chef2_right_plate_bread.png",
 
     ############# HOLDING PLATED BURGER ##################################
-    # placeholder: uses the plated-bread pictures until the burger pictures exist
     (1, Action.DOWN, "plate_burger"): "assets/chef/holding/plate_burger/chef1_down_plate_burger.png",
     (1, Action.LEFT, "plate_burger"): "assets/chef/holding/plate_burger/chef1_left_plate_burger.png",
     (1, Action.RIGHT, "plate_burger"): "assets/chef/holding/plate_burger/chef1_right_plate_burger.png",
-  # (2, Action.DOWN, "plate_burger"): "assets/chef/holding/plate_bread/chef2_down_plate_bread.png",
-  # (2, Action.LEFT, "plate_burger"): "assets/chef/holding/plate_bread/chef2_left_plate_bread.png",
-  # (2, Action.RIGHT, "plate_burger"): "assets/chef/holding/plate_bread/chef2_right_plate_bread.png",
+    (2, Action.DOWN, "plate_burger"): "assets/chef/holding/plate_burger/chef2_down_plate_burger.png",
+    (2, Action.LEFT, "plate_burger"): "assets/chef/holding/plate_burger/chef2_left_plate_burger.png",
+    (2, Action.RIGHT, "plate_burger"): "assets/chef/holding/plate_burger/chef2_right_plate_burger.png"
 }
 
 
