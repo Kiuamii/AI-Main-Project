@@ -117,8 +117,10 @@ ITEM_FILES = {
     "tomato_raw": "assets/item/tomato_raw.png",
     "tomato_blended": "assets/item/tomato_blended.png",
     "tomato_cooked": "assets/item/tomato_cooked.png",
+    "tomato_uncooked": "assets/item/tomato_uncooked.png",
     "meat_raw": "assets/item/meat_raw.png",
     "meat_cooked": "assets/item/meat_cooked.png",
+    "meat_uncooked": "assets/item/meat_uncooked.png",
     "bread": "assets/item/bread.png",
     "plate": "assets/item/plate.png",
     "plate_soup": "assets/item/plate_soup.png",
@@ -245,6 +247,12 @@ def plate_name(plate):
         return "plate_bread"
     return "plate"
 
+def station_item_name(station):
+    item = station.holding[0]
+    if isinstance(station, stations.Stove) and station.in_use and not station.finished:
+        return type(item).__name__.lower() + "_uncooked"
+    return item_name(item)
+
 def item_name(item):
     if item is None:
         return None
@@ -273,10 +281,11 @@ def draw(screen, state, picture_at, overlays, chef_pictures, item_pictures):
 
     for (r,c), station in state.station_at.items():
         if isinstance(station, ITEMS_SHOWN_ON) and station.holding:
-            name = item_name(station.holding[0])
-            picture = item_pictures.get(name)
+            picture = item_pictures.get(station_item_name(station))
+            if picture is None:
+                picture = item_pictures.get(item_name(station.holding[0]))
             if picture is not None:
-                screen.blit(picture, (c*tile_size,r*tile_size))
+                screen.blit(picture, (c*tile_size, r*tile_size))
 
     for row in range(state.layout.height):
         for chef in state.chefs:
