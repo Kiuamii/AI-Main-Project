@@ -52,6 +52,23 @@ def free_counters(state):
             free.append(pos)
     return free
 
+def all_of(beliefs, tile):
+    return beliefs.shared.reachable_of_type(beliefs.my_number, tile)
+
+def can_reach(beliefs, pos):
+    reachable_positions = beliefs.shared.reachable[beliefs.my_number]
+    return pos in reachable_positions
+
+def counters_with(beliefs, wanted):
+    result = []
+    for pos, item in beliefs.counters.items():
+        has_wanted_item = item_name(item) in wanted
+
+        if has_wanted_item and can_reach(beliefs, pos):
+            result.append(pos)
+
+    return result
+
 def interaction_spots(layout, station_positions):
     spots = {}
     for station in station_positions:
@@ -59,6 +76,7 @@ def interaction_spots(layout, station_positions):
             dr, dc = MOVES[direction]
             spot = (station[0] + dr, station[1] + dc)
             spots[spot] = OPPOSITE[direction]
+
     return spots
 
 def advance(step, holding, wanted):
@@ -70,6 +88,7 @@ def advance(step, holding, wanted):
 
     elif step == 1 and holding is None:
         return step, Status.DONE
+    
     return step, Status.RUNNING
 
 def approach_and_interact(beliefs, station_positions):
@@ -107,6 +126,7 @@ def get_then_put(step, beliefs, wanted, sources, destinations):
 
     if not targets:
         return Action.WAIT, step, Status.FAILED
+    
     return approach_and_interact(beliefs, targets), step, Status.RUNNING
 
 
@@ -155,18 +175,6 @@ def planner(task, step, state, chef):
         
  #       case "idle":
             # MOVES WHEN IN WAY OF OTHER CHEF AND IT HAS NOTHING ELSE TO DO?
-
-        case "blend_tomato":
-# STEPS: 0: Navigate to and interact with tomato depot OR, 1: Navigate to and interact with free counterspace.
-            if step == 0 and :
-                targets = state.layout.station_position[Tile.TOMATO]
-            else:
-                targets = free_counters(state)
-
-            action = approach_and_interact(state, chef, targets)
-            step, finished = advance(step, 2, action)
-
-            return action, step, finished
         
  #       case "cook_tomato":
 
