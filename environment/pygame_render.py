@@ -1,5 +1,5 @@
 import pygame
-from environment.layout import Tile
+from environment.layout import Tile, floor_is
 from environment.actions import MOVES, Action
 from environment import stations
 from environment.state import Chef
@@ -192,7 +192,7 @@ def load_kitchen(layout):
         if tile == Tile.FLOOR:
             style = "plain"
         else:
-            floor_around = layout.floor_is(layout, (r,c))
+            floor_around = floor_is(layout, (r,c))
             if Action.DOWN in floor_around or (r == (layout.height - 1)):
                 style = "front"
             else:

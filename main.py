@@ -33,7 +33,7 @@ def main():
 
     pygame.time.set_timer(TICK_EVENT, TICK_MS)   # start the game tick timer once
     pending_action = Action.WAIT                  # chef 1's action for the next tick
-
+# REPLACE THE ABOVE LINE WITH PLANNER??
 
 # 
     while running:

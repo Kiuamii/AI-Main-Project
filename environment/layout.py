@@ -2,7 +2,7 @@ from pathlib import Path
 from enum import Enum
 from dataclasses import dataclass
 from collections import defaultdict
-import actions
+from environment.actions import MOVES
 
 ######################################################################
 # FUNCTION DEFINITIONS:
@@ -37,7 +37,7 @@ LAYOUT_DIR = PROJECT_ROOT / "layout"
 
 def floor_is(layout, pos):
     floor_around = []
-    for direction, offset in actions.MOVES.items():
+    for direction, offset in MOVES.items():
         dr = offset[0]
         dc = offset[1]
         neighbor = (dr + pos[0], dc + pos[1])

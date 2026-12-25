@@ -1,5 +1,4 @@
-from environment.layout import Tile
-from environment.pygame_render import floor_is
+from environment.layout import Tile, floor_is
 from environment.actions import Action, MOVES
 from shared.pathfinding import bfs
 
@@ -68,10 +67,12 @@ def approach_and_interact(state, chef, station_positions):
         return interact_dir
     return path[0]
 
+
+
 def planner(task, step, state, chef):
     match task:
         case "put_plate":
-# STEPS: 0: Navigate to and interact with plate depot, 1: Navigate to and interact with free counterspace
+# STEPS: 0: Navigate to and interact with plate depot, 1: Navigate to and interact with free counterspace.
             if step == 0:
                 targets = state.layout.station_position[Tile.PLATE]
             else:
@@ -79,6 +80,7 @@ def planner(task, step, state, chef):
 
             action = approach_and_interact(state, chef, targets)
             step, finished = advance(step, 2, action)
+
             return action, step, finished
         
         case "stash":
@@ -86,33 +88,51 @@ def planner(task, step, state, chef):
             targets = free_counters(state)
             action = approach_and_interact(state, chef, targets)
             step, finished = advance(step, 1, action)
+
             return action, step, finished
 
-        case "handover":
+#        case "handover":
             #PUT ITEM ON FREE MUTUALLY ACCESSIBLE COUNTERSPACE (Do later)
 
         case "trash":
+# STEPS: 0: Navigate to and interact with trashcan.
             targets = state.layout.station_position[Tile.TRASHCAN]
             action = approach_and_interact(state, chef, targets)
+            step, finished = advance(step, 1, action)
 
-            if action == Action.INTERACT:
-                step += 1
-            finished = (step == 1)
             return action, step, finished
 
 
         case "serve":
+#STEPS: 0: Navigate to and interact with serving window.
+            targets = state.layout.station_position[Tile.WINDOW]
+            action = approach_and_interact(state, chef, targets)
+            step, finished = advance(step, 1, action)
 
-        case "idle":
+            return action, step, finished
+        
+ #       case "idle":
+            # MOVES WHEN IN WAY OF OTHER CHEF AND IT HAS NOTHING ELSE TO DO?
 
         case "blend_tomato":
+# STEPS: 0: Navigate to and interact with tomato depot OR, 1: Navigate to and interact with free counterspace.
+            if step == 0 and :
+                targets = state.layout.station_position[Tile.TOMATO]
+            else:
+                targets = free_counters(state)
 
-        case "cook_tomato":
+            action = approach_and_interact(state, chef, targets)
+            step, finished = advance(step, 2, action)
 
-        case "plate_soup":
+            return action, step, finished
+        
+ #       case "cook_tomato":
 
-        case "plate_bread":
 
-        case "cook_meat":
+#        case "plate_soup":
 
-        case "plate_meat":
+ #       case "plate_bread":
+
+#        case "cook_meat":
+
+ #       case "plate_meat":
