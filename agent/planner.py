@@ -1,17 +1,23 @@
-from environment.layout import Tile, floor_is
+from enum import Enum
+
+from environment import items
 from environment.actions import Action, MOVES
+from environment.layout import Tile, floor_is
 from shared.pathfinding import bfs
+from agent.beliefs import plate_kind
 
 # actions = ("put_plate", "stash", "handover", "trash", "serve", 
 #           "idle/step_aside", "blend_tomato", "cook_tomato", 
 #           "plate_soup", "plate_bread", "cook_meat", "plate_meat") 
 # TEMP for me to know what tasks exist"
 
+# NOT UP TO DATE!!!!!!! FIX LATER !!!!!
+
 ############### FUNCTIONS DEFINITIONS #######################################################
 # free_counters (helper): Looks for all counters that are unoccupied and puts them in a list.
 # interactions_spots (helper): Looks for where chef has to stand to interact with a desired station 
 #                               and what direction the chef must face to be able to interact with it.
-# advance_after_num_steps (helper): Returns a finished flag that is only true if chef finished entire task.
+# advance (helper): Returns a status flag. RUNNING, FAILED, DONE for task completion.
 #                                   A step is a subtask towards finishing a greater task. num_steps is
 #                                   the number of subtasks in a task. The step counter is either reset 
 #                                   if a task is changed, or incremented if a subtask is complete (INTERACTION).
@@ -23,6 +29,23 @@ from shared.pathfinding import bfs
 # planner: Depending on which task is deliberated forth, complete it.
 #############################################################################################
 
+class Status(Enum):
+    RUNNING = "running"
+    DONE = "done"
+    FAILED = "failed"
+
+OPPOSITE = {Action.UP: Action.DOWN, Action.DOWN: Action.UP,
+            Action.LEFT: Action.RIGHT, Action.RIGHT: Action.LEFT}
+
+def item_name(item):
+    if item is None:
+        return None
+    if isinstance(item, items.Plate):
+        return "plate_" + plate_kind(item)
+    if isinstance(item, items.Bread):
+        return "bread"
+    return type(item).__name__.lower() + "_" + item.state
+
 def free_counters(state):
     free = []
     for pos in state.layout.station_position[Tile.COUNTER]:
@@ -31,8 +54,45 @@ def free_counters(state):
             free.append(pos)
     return free
 
-OPPOSITE = {Action.UP: Action.DOWN, Action.DOWN: Action.UP,
-            Action.LEFT: Action.RIGHT, Action.RIGHT: Action.LEFT}
+def all_of(beliefs, tile):
+    return beliefs.shared.reachable_of_type(beliefs.my_number, tile)
+
+def can_reach(beliefs, pos):
+    reachable_positions = beliefs.shared.reachable[beliefs.my_number]
+    return pos in reachable_positions
+
+def counters_with(beliefs, wanted):
+    result = []
+    for pos, item in beliefs.counters.items():
+        has_wanted_item = item_name(item) in wanted
+
+        if has_wanted_item and can_reach(beliefs, pos):
+            result.append(pos)
+
+    return result
+
+def unused(beliefs, station_list):
+    result = []
+    for station_info in station_list:
+        pos = station_info["pos"]
+        is_free = not station_info["in_use"]
+
+        if is_free and can_reach(beliefs, pos):
+            result.append(pos)
+
+    return result
+
+def finished_with(beliefs, station_list, wanted):
+    result = []
+    for station_info in station_list:
+        pos = station_info["pos"]
+        is_finished = station_info["finished"]
+        has_wanted_item = item_name(station_info["item"]) in wanted
+
+        if is_finished and has_wanted_item and can_reach(beliefs, pos):
+            result.append(pos)
+
+    return result
 
 def interaction_spots(layout, station_positions):
     spots = {}
@@ -41,98 +101,123 @@ def interaction_spots(layout, station_positions):
             dr, dc = MOVES[direction]
             spot = (station[0] + dr, station[1] + dc)
             spots[spot] = OPPOSITE[direction]
+
     return spots
 
-def advance(step, num_steps, action):
-    if action == Action.INTERACT:
-        step += 1
-    finished = (step == num_steps)
-    return step, finished
+def advance(step, holding, wanted):
+    if step == 0 and holding is not None:
+        if item_name(holding) in wanted or wanted is None:
+            step = 1
+        else:
+            return step, Status.FAILED
 
-def approach_and_interact(state, chef, station_positions):
-    spots = interaction_spots(state.layout, station_positions)  
+    elif step == 1 and holding is None:
+        return step, Status.DONE
+    
+    return step, Status.RUNNING
+
+def approach_and_interact(beliefs, station_positions):
+    layout = beliefs.shared.layout
+    spots = interaction_spots(layout, station_positions)
     blocked = set()
-    for other in state.chefs:
-        if other is not chef:
-            blocked.add(other.pos)    
 
-    path = bfs(state.layout, chef.pos, spots, blocked)
+    if beliefs.other_pos is not None:
+        blocked.add(beliefs.other_pos)
+
+    path = bfs(layout, beliefs.my_pos, spots, blocked)
 
     if path is None:
-         return None
-    elif path == []:
-        interact_dir = spots[chef.pos]
-        if chef.facing == interact_dir:
+        return Action.WAIT
+    
+    if path == []:
+        if beliefs.my_facing == spots[beliefs.my_pos]:
             return Action.INTERACT
-        return interact_dir
+        return spots[beliefs.my_pos]
     return path[0]
 
+def get_then_put(step, beliefs, wanted, sources, destinations):
+    step, status = advance(step, beliefs.my_holding, wanted)
+
+    if status != Status.RUNNING:
+        return Action.WAIT, step, status
+
+    if not destinations:
+        return Action.WAIT, step, Status.FAILED
+
+    if step == 0:
+        targets = sources
+    else:
+        targets = destinations
+
+    if not targets:
+        return Action.WAIT, step, Status.FAILED
+    
+    return approach_and_interact(beliefs, targets), step, Status.RUNNING
 
 
-def planner(task, step, state, chef):
+# FOR EVERY CASE: 1. WHAT DO I GET? 2. WHERE DO I GET IT FROM? 3. WHERE TO GO WITH IT?
+def planner(task, step, beliefs):
     match task:
         case "put_plate":
-# STEPS: 0: Navigate to and interact with plate depot, 1: Navigate to and interact with free counterspace.
-            if step == 0:
-                targets = state.layout.station_position[Tile.PLATE]
-            else:
-                targets = free_counters(state)
-
-            action = approach_and_interact(state, chef, targets)
-            step, finished = advance(step, 2, action)
-
-            return action, step, finished
+            wanted = ["plate_empty"]
+            sources = all_of(beliefs, Tile.PLATE)
+            destinations = beliefs.free_counters()
+            return get_then_put(step, beliefs, wanted, sources, destinations)
         
         case "stash":
-# STEPS: 0: Navigate to and interact with free counterspace.
-            targets = free_counters(state)
-            action = approach_and_interact(state, chef, targets)
-            step, finished = advance(step, 1, action)
-
-            return action, step, finished
+            return get_then_put(step, beliefs, None, [], beliefs.free_counters())
 
 #        case "handover":
             #PUT ITEM ON FREE MUTUALLY ACCESSIBLE COUNTERSPACE (Do later)
 
         case "trash":
-# STEPS: 0: Navigate to and interact with trashcan.
-            targets = state.layout.station_position[Tile.TRASHCAN]
-            action = approach_and_interact(state, chef, targets)
-            step, finished = advance(step, 1, action)
-
-            return action, step, finished
+            return get_then_put(step, beliefs, None, [], all_of(beliefs, Tile.TRASHCAN))
 
 
         case "serve":
-#STEPS: 0: Navigate to and interact with serving window.
-            targets = state.layout.station_position[Tile.WINDOW]
-            action = approach_and_interact(state, chef, targets)
-            step, finished = advance(step, 1, action)
-
-            return action, step, finished
+            wanted = ["plate_" + dish for dish, count in beliefs.order_count.items() if count > 0]
+            sources = counters_with(beliefs, wanted)
+            destinations = all_of(beliefs, Tile.WINDOW)
+            return get_then_put(step, beliefs, wanted, sources, destinations)
         
  #       case "idle":
             # MOVES WHEN IN WAY OF OTHER CHEF AND IT HAS NOTHING ELSE TO DO?
 
         case "blend_tomato":
-# STEPS: 0: Navigate to and interact with tomato depot OR, 1: Navigate to and interact with free counterspace.
-            if step == 0 and :
-                targets = state.layout.station_position[Tile.TOMATO]
-            else:
-                targets = free_counters(state)
-
-            action = approach_and_interact(state, chef, targets)
-            step, finished = advance(step, 2, action)
-
-            return action, step, finished
+            wanted = ["tomato_raw"]
+            sources = all_of(beliefs, Tile.TOMATO) + counters_with(beliefs, wanted)
+            destinations = unused(beliefs, beliefs.blenders)
+            return get_then_put(step, beliefs, wanted, sources, destinations)
         
- #       case "cook_tomato":
+        case "cook_tomato":
+            wanted = ["tomato_blended"]
+            sources = finished_with(beliefs, beliefs.blenders, wanted) + counters_with(beliefs, wanted)
+            destinations = unused(beliefs, beliefs.stoves)
+            return get_then_put(step, beliefs, wanted, sources, destinations)
 
+        case "plate_soup":
+            wanted = ["tomato_cooked"]
+            sources = finished_with(beliefs, beliefs.stoves, wanted) + counters_with(beliefs, wanted)
+            destinations = counters_with(beliefs, ["plate_empty"])
+            return get_then_put(step, beliefs, wanted, sources, destinations)
 
-#        case "plate_soup":
+        case "plate_bread":
+            wanted = ["bread"]
+            sources = all_of(beliefs, Tile.BREAD) + counters_with(beliefs, wanted)
+            destinations = counters_with(beliefs, ["plate_empty"])
+            return get_then_put(step, beliefs, wanted, sources, destinations)
 
- #       case "plate_bread":
+        case "cook_meat":
+            wanted = ["meat_raw"]
+            sources = all_of(beliefs, Tile.MEAT) + counters_with(beliefs, wanted)
+            destinations = unused(beliefs, beliefs.stoves)
+            return get_then_put(step, beliefs, wanted, sources, destinations)
 
-#        case "cook_meat":
+        case "plate_meat":
+            wanted = ["meat_cooked"]
+            sources = finished_with(beliefs, beliefs.stoves, wanted) + counters_with(beliefs, wanted)
+            destinations = counters_with(beliefs, ["plate_bread"])
+            return get_then_put(step, beliefs, wanted, sources, destinations)
 
- #       case "plate_meat":
+        case _:
+            raise ValueError(f"planner: unknown task {task!r}")
