@@ -69,6 +69,29 @@ def counters_with(beliefs, wanted):
 
     return result
 
+def unused(beliefs, station_list):
+    result = []
+    for station_info in station_list:
+        pos = station_info["pos"]
+        is_free = not station_info["in_use"]
+
+        if is_free and can_reach(beliefs, pos):
+            result.append(pos)
+
+    return result
+
+def finished_with(beliefs, station_list, wanted):
+    result = []
+    for station_info in station_list:
+        pos = station_info["pos"]
+        is_finished = station_info["finished"]
+        has_wanted_item = item_name(station_info["item"]) in wanted
+
+        if is_finished and has_wanted_item and can_reach(beliefs, pos):
+            result.append(pos)
+
+    return result
+
 def interaction_spots(layout, station_positions):
     spots = {}
     for station in station_positions:
@@ -130,20 +153,15 @@ def get_then_put(step, beliefs, wanted, sources, destinations):
     return approach_and_interact(beliefs, targets), step, Status.RUNNING
 
 
-
-def planner(task, step, state, chef):
+# FOR EVERY CASE: 1. WHERE TO GO FIRST? SOURCE OR EXISTS SOMEWHERE. 2. WHAT TO GET FROM THERE? 3. WHERE TO GO LAST
+def planner(task, step, beliefs):
     match task:
         case "put_plate":
 # STEPS: 0: Navigate to and interact with plate depot, 1: Navigate to and interact with free counterspace.
-            if step == 0:
-                targets = state.layout.station_position[Tile.PLATE]
-            else:
-                targets = free_counters(state)
-
-            action = approach_and_interact(state, chef, targets)
-            step, finished = advance(step, 2, action)
-
-            return action, step, finished
+            wanted = ["plate_empty"]
+            sources = all_of(beliefs, Tile.PLATE)
+            destinations = beliefs.free_counters()
+            return get_then_put(step, beliefs, wanted, sources, destinations)
         
         case "stash":
 # STEPS: 0: Navigate to and interact with free counterspace.
@@ -175,11 +193,24 @@ def planner(task, step, state, chef):
         
  #       case "idle":
             # MOVES WHEN IN WAY OF OTHER CHEF AND IT HAS NOTHING ELSE TO DO?
+
+        case "blend_tomato":
+            wanted = ["tomato_raw"]
+            sources = all_of(beliefs, Tile.TOMATO) + counters_with(beliefs, wanted)
+            destinations = unused(beliefs, beliefs.blenders)
+            return get_then_put(step, beliefs, wanted, sources, destinations)
         
- #       case "cook_tomato":
+        case "cook_tomato":
+            wanted = ["tomato_blended"]
+            sources = finished_with(beliefs, beliefs.stoves, wanted) + counters_with(beliefs, wanted)
+            destinations = unused(beliefs, beliefs.stoves)
+            return get_then_put(step, beliefs, wanted, sources, destinations)
 
-
-#        case "plate_soup":
+        case "plate_soup":
+            wanted = ["tomato_cooked"]
+            sources = finished_with(beliefs, beliefs.stoves, wanted) + counters_with(beliefs, wanted)
+            destinations = counters_with(beliefs, ["plate_empty"])
+            return get_then_put(step, beliefs, wanted, sources, destinations)
 
  #       case "plate_bread":
 
