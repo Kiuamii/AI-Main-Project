@@ -40,7 +40,7 @@ def describe(item):
         return ("plate", plate_kind(item))
     return None
 
-    
+
 
 # belif that both ageenst are aware of 
 class SharedBeliefs:
@@ -91,6 +91,12 @@ class SharedBeliefs:
 
             if reached_by_all and len(self.reachable) > 1:
                 self.mutual_counters.append(counter_pos)
+
+        self.split = False
+        reachable_sets = list(self.reachable.values())
+        for positions in reachable_sets:
+            if positions != reachable_sets[0]:
+                self.split = True
 
         # what what each chef claims chef_number (task_name,target_pos)
         self.claims = {}
