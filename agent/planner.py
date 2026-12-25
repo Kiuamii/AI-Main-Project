@@ -157,14 +157,12 @@ def get_then_put(step, beliefs, wanted, sources, destinations):
 def planner(task, step, beliefs):
     match task:
         case "put_plate":
-# STEPS: 0: Navigate to and interact with plate depot, 1: Navigate to and interact with free counterspace.
             wanted = ["plate_empty"]
             sources = all_of(beliefs, Tile.PLATE)
             destinations = beliefs.free_counters()
             return get_then_put(step, beliefs, wanted, sources, destinations)
         
         case "stash":
-# STEPS: 0: Navigate to and interact with free counterspace.
             targets = free_counters(state)
             action = approach_and_interact(state, chef, targets)
             step, finished = advance(step, 1, action)
@@ -175,7 +173,6 @@ def planner(task, step, beliefs):
             #PUT ITEM ON FREE MUTUALLY ACCESSIBLE COUNTERSPACE (Do later)
 
         case "trash":
-# STEPS: 0: Navigate to and interact with trashcan.
             targets = state.layout.station_position[Tile.TRASHCAN]
             action = approach_and_interact(state, chef, targets)
             step, finished = advance(step, 1, action)
@@ -184,7 +181,6 @@ def planner(task, step, beliefs):
 
 
         case "serve":
-#STEPS: 0: Navigate to and interact with serving window.
             targets = state.layout.station_position[Tile.WINDOW]
             action = approach_and_interact(state, chef, targets)
             step, finished = advance(step, 1, action)
