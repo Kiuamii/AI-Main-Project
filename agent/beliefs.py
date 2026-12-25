@@ -27,20 +27,6 @@ def plate_kind(plate):
         return "bread"
     return "empty"
 
-def describe(item):
-    if item is None:
-        return None
-    if isinstance(item, items.Tomato):
-        return ("tomato", item.state)
-    if isinstance(item, items.Meat):
-        return ("meat", item.state)
-    if isinstance(item, items.Bread):
-        return ("bread", None)
-    if isinstance(item, items.Plate):
-        return ("plate", plate_kind(item))
-    return None
-
-
 
 # belif that both ageenst are aware of 
 class SharedBeliefs:
@@ -183,7 +169,8 @@ class ChefBeliefs:
         # items in thne world 
         self.tomato_count = 0
         self.meat_count = 0
-        self.bread_plate_count = 0
+        self.bread_count = 0
+        self.empty_plate_count = 0
 
         # Memory 
         self.last_pos = None
@@ -296,19 +283,21 @@ class ChefBeliefs:
 
         self.tomato_count = 0
         self.meat_count = 0
+        self.bread_count = 0
 
         for ingredient in ingredients:
             if isinstance(ingredient, items.Tomato):
                 self.tomato_count += 1
             if isinstance(ingredient, items.Meat):
                 self.meat_count += 1
+            if isinstance(ingredient, items.Bread):
+                self.bread_count += 1
 
-        self.bread_plate_count = 0
+        self.empty_plate_count = 0
+        
         for item in all_items:
-            if isinstance(item, items.Plate):
-                kind = plate_kind(item)
-                if kind == "bread" or kind == "burger":
-                    self.bread_plate_count += 1
+            if isinstance(item, items.Plate) and plate_kind(item) == "empty":
+                self.empty_plate_count += 1
 
     # memory
 
@@ -342,6 +331,14 @@ class ChefBeliefs:
                 result.append(counter_pos)
         return result
 
+
+    def free_mutual_counters(self):
+        result = []
+        for pos in self.shared.mutual_counters:
+            if self.counters.get(pos) is None:
+                result.append(pos)
+        return result
+
      # reachable counters holding a plate of the specfieled kind 
 
     def counters_with_plate(self, kind):
@@ -353,8 +350,3 @@ class ChefBeliefs:
             if isinstance(item, items.Plate) and plate_kind(item) == kind:
                 result.append(counter_pos)
         return result
-
-   
-
-
-
