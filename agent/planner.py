@@ -1,4 +1,4 @@
-from environment.layout import Tile, layout
+from environment.layout import Tile
 from environment.pygame_render import floor_is
 from environment.actions import Action, MOVES
 from shared.pathfinding import bfs
@@ -12,6 +12,10 @@ from shared.pathfinding import bfs
 # free_counters (helper): Looks for all counters that are unoccupied and puts them in a list.
 # interactions_spots (helper): Looks for where chef has to stand to interact with a desired station 
 #                               and what direction the chef must face to be able to interact with it.
+# advance_after_num_steps (helper): Returns a finished flag that is only true if chef finished entire task.
+#                                   A step is a subtask towards finishing a greater task. num_steps is
+#                                   the number of subtasks in a task. The step counter is either reset 
+#                                   if a task is changed, or incremented if a subtask is complete (INTERACTION).
 # approach_and_interact (helper): It pathfinds to the desired tile, then depending on the output
 #                                 of the pathfinding returns where to go, or what to do:
 #                                 If bfs finds no path: do nothing
@@ -40,22 +44,20 @@ def interaction_spots(layout, station_positions):
             spots[spot] = OPPOSITE[direction]
     return spots
 
-def advance_after_num_steps(num_steps, action):
+def advance(step, num_steps, action):
     if action == Action.INTERACT:
         step += 1
     finished = (step == num_steps)
-    return finished
-
-
+    return step, finished
 
 def approach_and_interact(state, chef, station_positions):
-    spots = interaction_spots(layout, station_positions)  
+    spots = interaction_spots(state.layout, station_positions)  
     blocked = set()
     for other in state.chefs:
         if other is not chef:
             blocked.add(other.pos)    
 
-    path = bfs(layout, chef.pos, spots, blocked)
+    path = bfs(state.layout, chef.pos, spots, blocked)
 
     if path is None:
          return None
@@ -76,16 +78,15 @@ def planner(task, step, state, chef):
                 targets = free_counters(state)
 
             action = approach_and_interact(state, chef, targets)
-            finished = advance_after_num_steps(2, Action.INTERACT)
+            step, finished = advance(step, 2, action)
             return action, step, finished
         
         case "stash":
 # STEPS: 0: Navigate to and interact with free counterspace.
             targets = free_counters(state)
             action = approach_and_interact(state, chef, targets)
-            finished = advance_after_num_steps(1, Action.INTERACT)
+            step, finished = advance(step, 1, action)
             return action, step, finished
-
 
         case "handover":
             #PUT ITEM ON FREE MUTUALLY ACCESSIBLE COUNTERSPACE (Do later)

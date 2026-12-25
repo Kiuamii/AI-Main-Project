@@ -4,6 +4,7 @@ from environment.actions import MOVES, Action
 from environment import stations
 from environment.state import Chef
 from environment import items
+import layout
 
 ######################################################################
 # VARIABLE DEFINITIONS:
@@ -147,10 +148,6 @@ FALLBACK_COLOR = {
 
 ######################################################################
 # FUNCTION DEFINITIONS:
-# floor_is : Some counter tiles should have visible legs from an above perspective.
-#            The function checks every tile in MOVES directions, UP, DOWN, LEFT, RIGHT,
-#            and stores the directions where each tile has FLOOR around it. If there is
-#            FLOOR below a counter, counter should be in "front" style.
 # load_pictures : Takes pixel art pngs, loads and scales them to correct tile size.
 #                 Processed pictures are placed into a new dictionary where the keys are
 #                 the same as in the input dictionary and values are the original
@@ -166,17 +163,6 @@ FALLBACK_COLOR = {
 #        3. Interactable items.
 #        4. Chefs, the chef that stands on the higher row should be drawn first
 ######################################################################
-
-def floor_is(layout, pos):
-    floor_around = []
-    for direction, offset in MOVES.items():
-        dr = offset[0]
-        dc = offset[1]
-        neighbor = (dr + pos[0], dc + pos[1])
-        if (layout.tile_at.get(neighbor) == Tile.FLOOR):
-            floor_around.append(direction)
-    return floor_around
-
 
 def load_pictures(files):
     pictures = {}
@@ -206,7 +192,7 @@ def load_kitchen(layout):
         if tile == Tile.FLOOR:
             style = "plain"
         else:
-            floor_around = floor_is(layout, (r,c))
+            floor_around = layout.floor_is(layout, (r,c))
             if Action.DOWN in floor_around or (r == (layout.height - 1)):
                 style = "front"
             else:
