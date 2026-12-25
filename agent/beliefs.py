@@ -27,6 +27,21 @@ def plate_kind(plate):
         return "bread"
     return "empty"
 
+def describe(item):
+    if item is None:
+        return None
+    if isinstance(item, items.Tomato):
+        return ("tomato", item.state)
+    if isinstance(item, items.Meat):
+        return ("meat", item.state)
+    if isinstance(item, items.Bread):
+        return ("bread", None)
+    if isinstance(item, items.Plate):
+        return ("plate", plate_kind(item))
+    return None
+
+
+
 # belif that both ageenst are aware of 
 class SharedBeliefs:
 
@@ -76,6 +91,12 @@ class SharedBeliefs:
 
             if reached_by_all and len(self.reachable) > 1:
                 self.mutual_counters.append(counter_pos)
+
+        self.split = False
+        reachable_sets = list(self.reachable.values())
+        for positions in reachable_sets:
+            if positions != reachable_sets[0]:
+                self.split = True
 
         # what what each chef claims chef_number (task_name,target_pos)
         self.claims = {}
@@ -330,3 +351,8 @@ class ChefBeliefs:
             if isinstance(item, items.Plate) and plate_kind(item) == kind:
                 result.append(counter_pos)
         return result
+
+   
+
+
+
