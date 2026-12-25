@@ -62,7 +62,7 @@ def approach_and_interact(state, chef, station_positions):
 def planner(task, step, state, chef):
     match task:
         case "put_plate":
-# STEPS: 0: Navigate and interact with plate depot, 1: Navigate and interact with free counterspace
+# STEPS: 0: Navigate to and interact with plate depot, 1: Navigate to and interact with free counterspace
             if step == 0:
                 targets = state.layout.station_position[Tile.PLATE]
             else:
@@ -76,6 +76,15 @@ def planner(task, step, state, chef):
             return action, step, finished
         
         case "stash":
+# STEPS: 0: Navigate to and interact with free counterspace.
+            targets = free_counters(state)
+            action = approach_and_interact(state, chef, targets)
+
+            if action == Action.INTERACT:
+                step += 1
+            finished = (step == 1)
+            return action, step, finished
+
 
         case "handover":
 
