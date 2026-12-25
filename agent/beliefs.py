@@ -22,7 +22,7 @@ def plate_kind(plate):
     if has_tomato:
         return "soup"
     if has_bread and has_meat:
-        return "hamburger"
+        return "burger"
     if has_bread:
         return "bread"
     return "empty"
@@ -176,7 +176,7 @@ class ChefBeliefs:
 
         # the chefs knwolede of the orders:  (name, time_remain), 
         self.orders = []
-        self.order_count = {"soup": 0, "hamburger": 0}
+        self.order_count = {"soup": 0, "burger": 0}
 
         # items in thne world 
         self.tomato_count = 0
@@ -255,7 +255,7 @@ class ChefBeliefs:
     def update_orders(self, state):
 
         self.orders = []
-        self.order_count = {"soup": 0, "hamburger": 0}
+        self.order_count = {"soup": 0, "burger": 0}
 
         for order in state.orders.order:
 
@@ -305,7 +305,7 @@ class ChefBeliefs:
         for item in all_items:
             if isinstance(item, items.Plate):
                 kind = plate_kind(item)
-                if kind == "bread" or kind == "hamburger":
+                if kind == "bread" or kind == "burger":
                     self.bread_plate_count += 1
 
     # memory
