@@ -11,7 +11,7 @@ WAITVARIANCE = 20   # +- wait time (5 sec)(250ms ticks)
 class Hamburger:
 
     def __init__(self):
-        self.name = "hamburger"
+        self.name = "burger"
         self.time_remain = ORDERTIME
 
 class Soup:
