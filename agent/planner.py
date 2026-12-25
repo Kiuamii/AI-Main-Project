@@ -1,6 +1,10 @@
-from environment.layout import Tile, floor_is
+from enum import Enum
+
+from environment import items
 from environment.actions import Action, MOVES
+from environment.layout import Tile, floor_is
 from shared.pathfinding import bfs
+from agent.beliefs import plate_kind
 
 # actions = ("put_plate", "stash", "handover", "trash", "serve", 
 #           "idle/step_aside", "blend_tomato", "cook_tomato", 
@@ -11,7 +15,7 @@ from shared.pathfinding import bfs
 # free_counters (helper): Looks for all counters that are unoccupied and puts them in a list.
 # interactions_spots (helper): Looks for where chef has to stand to interact with a desired station 
 #                               and what direction the chef must face to be able to interact with it.
-# advance_after_num_steps (helper): Returns a finished flag that is only true if chef finished entire task.
+# advance (helper): Returns a status flag. RUNNING, FAILED, DONE for task completion.
 #                                   A step is a subtask towards finishing a greater task. num_steps is
 #                                   the number of subtasks in a task. The step counter is either reset 
 #                                   if a task is changed, or incremented if a subtask is complete (INTERACTION).
@@ -23,6 +27,23 @@ from shared.pathfinding import bfs
 # planner: Depending on which task is deliberated forth, complete it.
 #############################################################################################
 
+class Status(Enum):
+    RUNNING = "running"
+    DONE = "done"
+    FAILED = "failed"
+
+OPPOSITE = {Action.UP: Action.DOWN, Action.DOWN: Action.UP,
+            Action.LEFT: Action.RIGHT, Action.RIGHT: Action.LEFT}
+
+def item_name(item):
+    if item is None:
+        return None
+    if isinstance(item, items.Plate):
+        return "plate_" + plate_kind(item)
+    if isinstance(item, items.Bread):
+        return "bread"
+    return type(item).__name__.lower() + "_" + item.state
+
 def free_counters(state):
     free = []
     for pos in state.layout.station_position[Tile.COUNTER]:
@@ -30,9 +51,6 @@ def free_counters(state):
         if not counter.occupied:
             free.append(pos)
     return free
-
-OPPOSITE = {Action.UP: Action.DOWN, Action.DOWN: Action.UP,
-            Action.LEFT: Action.RIGHT, Action.RIGHT: Action.LEFT}
 
 def interaction_spots(layout, station_positions):
     spots = {}
@@ -43,29 +61,53 @@ def interaction_spots(layout, station_positions):
             spots[spot] = OPPOSITE[direction]
     return spots
 
-def advance(step, num_steps, action):
-    if action == Action.INTERACT:
-        step += 1
-    finished = (step == num_steps)
-    return step, finished
+def advance(step, holding, wanted):
+    if step == 0 and holding is not None:
+        if item_name(holding) in wanted or wanted is None:
+            step = 1
+        else:
+            return step, Status.FAILED
 
-def approach_and_interact(state, chef, station_positions):
-    spots = interaction_spots(state.layout, station_positions)  
+    elif step == 1 and holding is None:
+        return step, Status.DONE
+    return step, Status.RUNNING
+
+def approach_and_interact(beliefs, station_positions):
+    layout = beliefs.shared.layout
+    spots = interaction_spots(layout, station_positions)
     blocked = set()
-    for other in state.chefs:
-        if other is not chef:
-            blocked.add(other.pos)    
 
-    path = bfs(state.layout, chef.pos, spots, blocked)
+    if beliefs.other_pos is not None:
+        blocked.add(beliefs.other_pos)
+
+    path = bfs(layout, beliefs.my_pos, spots, blocked)
 
     if path is None:
-         return None
-    elif path == []:
-        interact_dir = spots[chef.pos]
-        if chef.facing == interact_dir:
+        return Action.WAIT
+    
+    if path == []:
+        if beliefs.my_facing == spots[beliefs.my_pos]:
             return Action.INTERACT
-        return interact_dir
+        return spots[beliefs.my_pos]
     return path[0]
+
+def get_then_put(step, beliefs, wanted, sources, destinations):
+    step, status = advance(step, beliefs.my_holding, wanted)
+
+    if status != Status.RUNNING:
+        return Action.WAIT, step, status
+
+    if not destinations:
+        return Action.WAIT, step, Status.FAILED
+
+    if step == 0:
+        targets = sources
+    else:
+        targets = destinations
+
+    if not targets:
+        return Action.WAIT, step, Status.FAILED
+    return approach_and_interact(beliefs, targets), step, Status.RUNNING
 
 
 
