@@ -27,6 +27,21 @@ def plate_kind(plate):
         return "bread"
     return "empty"
 
+def describe(item):
+    if item is None:
+        return None
+    if isinstance(item, items.Tomato):
+        return ("tomato", item.state)
+    if isinstance(item, items.Meat):
+        return ("meat", item.state)
+    if isinstance(item, items.Bread):
+        return ("bread", None)
+    if isinstance(item, items.Plate):
+        return ("plate", plate_kind(item))
+    return None
+
+    
+
 # belif that both ageenst are aware of 
 class SharedBeliefs:
 
@@ -330,3 +345,8 @@ class ChefBeliefs:
             if isinstance(item, items.Plate) and plate_kind(item) == kind:
                 result.append(counter_pos)
         return result
+
+   
+
+
+
