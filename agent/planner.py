@@ -11,6 +11,8 @@ from agent.beliefs import plate_kind
 #           "plate_soup", "plate_bread", "cook_meat", "plate_meat") 
 # TEMP for me to know what tasks exist"
 
+# NOT UP TO DATE!!!!!!! FIX LATER !!!!!
+
 ############### FUNCTIONS DEFINITIONS #######################################################
 # free_counters (helper): Looks for all counters that are unoccupied and puts them in a list.
 # interactions_spots (helper): Looks for where chef has to stand to interact with a desired station 
@@ -153,7 +155,7 @@ def get_then_put(step, beliefs, wanted, sources, destinations):
     return approach_and_interact(beliefs, targets), step, Status.RUNNING
 
 
-# FOR EVERY CASE: 1. WHERE TO GO FIRST? SOURCE OR EXISTS SOMEWHERE. 2. WHAT TO GET FROM THERE? 3. WHERE TO GO LAST
+# FOR EVERY CASE: 1. WHAT DO I GET? 2. WHERE DO I GET IT FROM? 3. WHERE TO GO WITH IT?
 def planner(task, step, beliefs):
     match task:
         case "put_plate":
@@ -163,29 +165,20 @@ def planner(task, step, beliefs):
             return get_then_put(step, beliefs, wanted, sources, destinations)
         
         case "stash":
-            targets = free_counters(state)
-            action = approach_and_interact(state, chef, targets)
-            step, finished = advance(step, 1, action)
-
-            return action, step, finished
+            return get_then_put(step, beliefs, None, [], beliefs.free_counters())
 
 #        case "handover":
             #PUT ITEM ON FREE MUTUALLY ACCESSIBLE COUNTERSPACE (Do later)
 
         case "trash":
-            targets = state.layout.station_position[Tile.TRASHCAN]
-            action = approach_and_interact(state, chef, targets)
-            step, finished = advance(step, 1, action)
-
-            return action, step, finished
+            return get_then_put(step, beliefs, None, [], all_of(beliefs, Tile.TRASHCAN))
 
 
         case "serve":
-            targets = state.layout.station_position[Tile.WINDOW]
-            action = approach_and_interact(state, chef, targets)
-            step, finished = advance(step, 1, action)
-
-            return action, step, finished
+            wanted = ["plate_" + dish for dish, count in beliefs.order_count.items() if count > 0]
+            sources = counters_with(beliefs, wanted)
+            destinations = all_of(beliefs, Tile.WINDOW)
+            return get_then_put(step, beliefs, wanted, sources, destinations)
         
  #       case "idle":
             # MOVES WHEN IN WAY OF OTHER CHEF AND IT HAS NOTHING ELSE TO DO?
@@ -198,7 +191,7 @@ def planner(task, step, beliefs):
         
         case "cook_tomato":
             wanted = ["tomato_blended"]
-            sources = finished_with(beliefs, beliefs.stoves, wanted) + counters_with(beliefs, wanted)
+            sources = finished_with(beliefs, beliefs.blenders, wanted) + counters_with(beliefs, wanted)
             destinations = unused(beliefs, beliefs.stoves)
             return get_then_put(step, beliefs, wanted, sources, destinations)
 
@@ -208,8 +201,23 @@ def planner(task, step, beliefs):
             destinations = counters_with(beliefs, ["plate_empty"])
             return get_then_put(step, beliefs, wanted, sources, destinations)
 
- #       case "plate_bread":
+        case "plate_bread":
+            wanted = ["bread"]
+            sources = all_of(beliefs, Tile.BREAD) + counters_with(beliefs, wanted)
+            destinations = counters_with(beliefs, ["plate_empty"])
+            return get_then_put(step, beliefs, wanted, sources, destinations)
 
-#        case "cook_meat":
+        case "cook_meat":
+            wanted = ["meat_raw"]
+            sources = all_of(beliefs, Tile.MEAT) + counters_with(beliefs, wanted)
+            destinations = unused(beliefs, beliefs.stoves)
+            return get_then_put(step, beliefs, wanted, sources, destinations)
 
- #       case "plate_meat":
+        case "plate_meat":
+            wanted = ["meat_cooked"]
+            sources = finished_with(beliefs, beliefs.stoves, wanted) + counters_with(beliefs, wanted)
+            destinations = counters_with(beliefs, ["plate_bread"])
+            return get_then_put(step, beliefs, wanted, sources, destinations)
+
+        case _:
+            raise ValueError(f"planner: unknown task {task!r}")
