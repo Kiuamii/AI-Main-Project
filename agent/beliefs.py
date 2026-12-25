@@ -92,6 +92,8 @@ class SharedBeliefs:
             if reached_by_all and len(self.reachable) > 1:
                 self.mutual_counters.append(counter_pos)
 
+
+        #checks what map it is wheter it is split or not
         self.split = False
         reachable_sets = list(self.reachable.values())
         for positions in reachable_sets:
