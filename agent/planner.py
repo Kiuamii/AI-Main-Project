@@ -40,6 +40,13 @@ def interaction_spots(layout, station_positions):
             spots[spot] = OPPOSITE[direction]
     return spots
 
+def advance_after_num_steps(num_steps, action):
+    if action == Action.INTERACT:
+        step += 1
+    finished = (step == num_steps)
+    return finished
+
+
 
 def approach_and_interact(state, chef, station_positions):
     spots = interaction_spots(layout, station_positions)  
@@ -69,15 +76,22 @@ def planner(task, step, state, chef):
                 targets = free_counters(state)
 
             action = approach_and_interact(state, chef, targets)
-
-            if action == Action.INTERACT:
-                step += 1
-            finished = (step == 2)
+            finished = advance_after_num_steps(2, Action.INTERACT)
             return action, step, finished
         
         case "stash":
 # STEPS: 0: Navigate to and interact with free counterspace.
             targets = free_counters(state)
+            action = approach_and_interact(state, chef, targets)
+            finished = advance_after_num_steps(1, Action.INTERACT)
+            return action, step, finished
+
+
+        case "handover":
+            #PUT ITEM ON FREE MUTUALLY ACCESSIBLE COUNTERSPACE (Do later)
+
+        case "trash":
+            targets = state.layout.station_position[Tile.TRASHCAN]
             action = approach_and_interact(state, chef, targets)
 
             if action == Action.INTERACT:
@@ -85,10 +99,6 @@ def planner(task, step, state, chef):
             finished = (step == 1)
             return action, step, finished
 
-
-        case "handover":
-
-        case "trash":
 
         case "serve":
 
