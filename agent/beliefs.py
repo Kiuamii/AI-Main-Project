@@ -236,7 +236,7 @@ class ChefBeliefs:
         self.orders = []
         self.order_count = {"soup": 0, "hamburger": 0}
 
-        for order in state.orders.order:\
+        for order in state.orders.order:
 
             self.orders.append((order.name, order.time_remain))
             self.order_count[order.name] += 1
@@ -320,7 +320,7 @@ class ChefBeliefs:
         return result
 
      # reachable counters holding a plate of the specfieled kind 
-     
+
     def counters_with_plate(self, kind):
        
         result = []
