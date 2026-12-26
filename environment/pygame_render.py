@@ -4,7 +4,6 @@ from environment.actions import MOVES, Action
 from environment import stations
 from environment.state import Chef
 from environment import items
-import layout
 
 ######################################################################
 # VARIABLE DEFINITIONS:
