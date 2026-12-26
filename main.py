@@ -28,8 +28,9 @@ def main():
 
 # Screen opens window on computer that is the size of the amount of tiles (200px per tile)
     screen = pygame.display.set_mode(((state.layout.width * tile_size) + 500, state.layout.height * tile_size))
-    agent = HybridAgent(shared_beliefs, 1)
+    agents = [HybridAgent(shared_beliefs, 1), Dud()]
     picture_at, overlays, chef_pictures, item_pictures = load_kitchen(state.layout)
+    font = pygame.font.SysFont("arial", 40)
 
 # Pygame clock takes care of framerate, uses clock.tick(), is NOT the same as game logic tick
     clock = pygame.time.Clock()
@@ -53,13 +54,13 @@ def main():
                     pending_action = action
 
             elif event.type == TICK_EVENT:
-                pending_action = agent.act(state)
+                pending_action = agents[0].act(state)
                 progress (state, [pending_action, Action.WAIT])
                 pending_action = Action.WAIT
             
 
         draw(screen, state, picture_at, overlays, chef_pictures, item_pictures)
-        draw_log(screen, state, agent, item_pictures)
+        draw_log(screen, state, item_pictures, font)
 
         pygame.display.flip() #Actually renders stuff
         clock.tick(24) #24 fps
