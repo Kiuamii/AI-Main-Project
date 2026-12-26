@@ -59,14 +59,37 @@ class ChefDesire():
 
  # a reachable counter has this item on it
     def counter_has(self, name):
+
         for pos, item in self.beliefs.counters.items():
+
             if item_name(item) == name and self.can_reach(pos):
                 return True
         return False   
 
- # a reachable stove/blender is not in use
+ # a reachable stove/blender that not not in use
     def free_station(self, station_list):
+
         for info in station_list:
+
             if not info["in_use"] and self.can_reach(info["pos"]):
+
+                return True
+        return False
+
+# a reachable stove/blender is done with this item
+    def finished_on(self, station_list, name):
+
+        for info in station_list:
+
+            if info["finished"] and item_name(info["item"]) == name and self.can_reach(info["pos"]):
+                return True
+            
+        return False    
+
+
+# own counter that is non mutual 
+    def private_counter_has(self, name):
+        for pos, item in self.beliefs.counters.items():
+            if item_name(item) == name and self.can_reach(pos) and pos not in self.beliefs.shared.mutual_counters:
                 return True
         return False
