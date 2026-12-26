@@ -1,6 +1,7 @@
 from environment.layout import load_layout
 from environment.state import new_game
 from environment.pygame_render import draw, tile_size, load_kitchen
+from environment.log_render import draw_orders
 from environment.game import progress
 from environment.actions import Action, MOVES
 from agent.player import Player, Dud
@@ -26,9 +27,12 @@ def main():
     shared_beliefs = SharedBeliefs(state.layout)
 
 # Screen opens window on computer that is the size of the amount of tiles (200px per tile)
-    screen = pygame.display.set_mode((state.layout.width * tile_size, state.layout.height * tile_size))
+    screen = pygame.display.set_mode(((state.layout.width * tile_size) + 400, state.layout.height * tile_size))
     agent = HybridAgent(shared_beliefs, 1)
     picture_at, overlays, chef_pictures, item_pictures = load_kitchen(state.layout)
+
+    surface = pygame.Surface((400, tile_size*state.layout.height))
+    surface.fill((100, 25, 100))
 
 # Pygame clock takes care of framerate, uses clock.tick(), is NOT the same as game logic tick
     clock = pygame.time.Clock()
@@ -46,7 +50,7 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
 
-            elif event.type == pygame.KEYDOWN:
+            elif event.type == pygame.KEYDOWN: # FOR PLAYER(), NOT FOR AI
                 action = PYGAME_KEYS.get(event.key)
                 if action is not None:
                     pending_action = action
@@ -58,9 +62,9 @@ def main():
             
 
         draw(screen, state, picture_at, overlays, chef_pictures, item_pictures)
+        draw_orders(screen, state)
 
         pygame.display.flip() #Actually renders stuff
-
         clock.tick(24) #24 fps
 
     pygame.quit()

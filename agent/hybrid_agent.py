@@ -8,7 +8,7 @@ class HybridAgent:
         self.task = None
         self.step = 0
         self.beliefs = ChefBeliefs(shared, number)
-        self.tasks = ["cook_meat", "put_plate", "plate_bread", "plate_meat", "serve"]
+        self.tasks = ["cook_meat", "put_plate", "plate_bread", "plate_meat", "serve", "blend_tomato", "cook_tomato", "put_plate", "plate_soup", "serve"]
         self.current_task = 0
 
     def act(self, state):
