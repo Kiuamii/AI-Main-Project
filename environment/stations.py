@@ -184,7 +184,7 @@ class ServingWindow:
             if isinstance(plate.holding[0], items.Tomato):
                 served.append("soup")
             else:
-                served.append("hamburger")
+                served.append("burger")
         self.holding = []
         return served    
 

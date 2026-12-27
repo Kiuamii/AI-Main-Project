@@ -37,6 +37,13 @@ class Status(Enum):
 OPPOSITE = {Action.UP: Action.DOWN, Action.DOWN: Action.UP,
             Action.LEFT: Action.RIGHT, Action.RIGHT: Action.LEFT}
 
+
+HANDOVER_DEPOT = {
+    "tomato_raw": Tile.TOMATO,
+    "meat_raw": Tile.MEAT,
+    "plate_empty": Tile.PLATE,
+}
+
 def item_name(item):
     if item is None:
         return None
@@ -106,7 +113,7 @@ def interaction_spots(layout, station_positions):
 
 def advance(step, holding, wanted):
     if step == 0 and holding is not None:
-        if item_name(holding) in wanted or wanted is None:
+        if wanted is None or item_name(holding) in wanted:
             step = 1
         else:
             return step, Status.FAILED
@@ -153,6 +160,16 @@ def get_then_put(step, beliefs, wanted, sources, destinations):
         return Action.WAIT, step, Status.FAILED
     
     return approach_and_interact(beliefs, targets), step, Status.RUNNING
+
+
+def private_counters_with(beliefs, wanted):
+    result = []
+
+    for pos in counters_with(beliefs, wanted):
+        
+        if pos not in beliefs.shared.mutual_counters:
+            result.append(pos)
+    return result
 
 
 # FOR EVERY CASE: 1. WHAT DO I GET? 2. WHERE DO I GET IT FROM? 3. WHERE TO GO WITH IT?
