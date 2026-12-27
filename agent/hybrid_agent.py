@@ -1,24 +1,53 @@
 from agent.beliefs import ChefBeliefs
+from agent.desires import ChefDesire
 from agent.planner import planner, Status
 from environment.actions import Action
 
+
 class HybridAgent:
+
     def __init__(self, shared, number):
         self.number = number
+        self.shared = shared
+        self.beliefs = ChefBeliefs(shared, number)
+        self.desire = ChefDesire(self.beliefs)
         self.task = None
         self.step = 0
-        self.beliefs = ChefBeliefs(shared, number)
-        self.tasks = ["cook_meat", "put_plate", "plate_bread", "plate_meat", "serve", "blend_tomato", "cook_tomato", "put_plate", "plate_soup", "serve"]
-        self.current_task = 0
+
+   
+    def drop_task(self):
+        self.task = None
+        self.step = 0
+        self.shared.release(self.number)
+
+    # pick the first possible task 
+    def choose_task(self):
+        options = self.desire.update()
+        if len(options) == 0:
+            return
+        self.task = options[0]
+        self.step = 0
+        self.shared.claim(self.number, self.task, None)
 
     def act(self, state):
         self.beliefs.update(state)
-        if self.current_task >= len(self.tasks):
+
+        # stuck in the other chef's way -> give up the task so desires can say "idle"
+        if self.task is not None and self.beliefs.blocked_ticks >= 2:
+            if "idle" in self.desire.update():
+                self.drop_task()
+
+        if self.task is None:
+            self.choose_task()
+
+        if self.task is None or self.task == "idle":
             action = Action.WAIT
+            if self.task == "idle":
+                self.drop_task()
         else:
-            action, self.step, status = planner(self.tasks[self.current_task], self.step, self.beliefs)
-            if status == Status.DONE:
-                self.current_task += 1
-                self.step = 0
-            self.beliefs.remember_action(action)
+            action, self.step, status = planner(self.task, self.step, self.beliefs)
+            if status == Status.DONE or status == Status.FAILED:
+                self.drop_task()
+
+        self.beliefs.remember_action(action)
         return action
