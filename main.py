@@ -23,7 +23,7 @@ def main():
 
     pygame.init()
 
-    state = new_game(load_layout("open"))
+    state = new_game(load_layout("split"))
     shared_beliefs = SharedBeliefs(state.layout)
 
 # Screen opens window on computer that is the size of the amount of tiles (200px per tile)

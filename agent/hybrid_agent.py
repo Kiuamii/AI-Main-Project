@@ -1,6 +1,7 @@
 from agent.beliefs import ChefBeliefs
 from agent.desires import ChefDesire
 from agent.planner import planner, Status
+from agent.utility import score_all_tasks, WEIGHTS
 from environment.actions import Action
 
 
@@ -20,12 +21,14 @@ class HybridAgent:
         self.step = 0
         self.shared.release(self.number)
 
-    # pick the first possible task 
+    # pick the BEST possible task 
     def choose_task(self):
         options = self.desire.update()
         if len(options) == 0:
             return
-        self.task = options[0]
+        scores = score_all_tasks(self.beliefs, options, WEIGHTS)
+        self.task = max(scores, key=scores.get)
+#        self.task = options[0]
         self.step = 0
         self.shared.claim(self.number, self.task, None)
 
