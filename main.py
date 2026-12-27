@@ -28,7 +28,7 @@ def main():
 
 # Screen opens window on computer that is the size of the amount of tiles (200px per tile)
     screen = pygame.display.set_mode(((state.layout.width * tile_size) + 500, state.layout.height * tile_size))
-    agents = [HybridAgent(shared_beliefs, 1), Dud()]
+    agents = [HybridAgent(shared_beliefs, 1), HybridAgent(shared_beliefs, 2)]
     picture_at, overlays, chef_pictures, item_pictures = load_kitchen(state.layout)
     font = pygame.font.SysFont("arial", 40)
 
@@ -54,8 +54,8 @@ def main():
                     pending_action = action
 
             elif event.type == TICK_EVENT:
-                pending_action = agents[0].act(state)
-                progress (state, [pending_action, Action.WAIT])
+                actions = [agents[0].act(state), agents[1].act(state)]
+                progress(state, actions)
                 pending_action = Action.WAIT
             
 
