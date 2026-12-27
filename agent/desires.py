@@ -179,6 +179,117 @@ class ChefDesire():
         dish = DISH_OF.get(name)
 
         if dish is None:
-            
             return True
+        
         return self.beliefs.order_count[dish] > 0
+
+    # if chain
+
+    def update(self):
+
+        b = self.beliefs
+        tasks = []
+        empty = self.hands_empty()
+        held = item_name(b.my_holding)
+
+        if self.should_step_aside():
+            tasks.append("idle")
+
+        # something in my hands that can't go further here
+        if not empty:
+            if not self.is_useful(held) and self.can_reach_type(Tile.TRASHCAN):
+                tasks.append("trash")
+            if self.should_hand_over(held) and len(b.free_mutual_counters()) > 0:
+                tasks.append("handover")
+
+        # serve
+        if self.can_reach_type(Tile.WINDOW):
+            for dish in ("soup", "burger"):
+                if b.order_count[dish] > 0:
+                    if self.holding("plate_" + dish):
+                        tasks.append("serve")
+                    elif empty and len(b.counters_with_plate(dish)) > 0 and not self.other_doing("serve"):
+                        tasks.append("serve")
+
+        # burger
+        if len(b.counters_with_plate("bread")) > 0:
+            if self.holding("meat_cooked"):
+                tasks.append("plate_meat")
+            elif empty and not self.other_doing("plate_meat") and (
+                    self.finished_on(b.stoves, "meat_cooked") or self.counter_has("meat_cooked")):
+                tasks.append("plate_meat")
+
+        if len(b.counters_with_plate("empty")) > 0:
+            if self.holding("bread"):
+                tasks.append("plate_bread")
+            elif empty and (self.counter_has("bread") or (self.bread_needed() and self.can_reach_type(Tile.BREAD))):
+                tasks.append("plate_bread")
+
+        if self.free_station(b.stoves):
+            if self.holding("meat_raw"):
+                tasks.append("cook_meat")
+            elif empty and (self.counter_has("meat_raw") or (self.meat_needed() and self.can_reach_type(Tile.MEAT))):
+                tasks.append("cook_meat")
+
+        # soup
+        if len(b.counters_with_plate("empty")) > 0:
+            if self.holding("tomato_cooked"):
+                tasks.append("plate_soup")
+            elif empty and not self.other_doing("plate_soup") and (
+                    self.finished_on(b.stoves, "tomato_cooked") or self.counter_has("tomato_cooked")):
+                tasks.append("plate_soup")
+
+        if self.free_station(b.stoves):
+            if self.holding("tomato_blended"):
+                tasks.append("cook_tomato")
+            elif empty and not self.other_doing("cook_tomato") and (
+                    self.finished_on(b.blenders, "tomato_blended") or self.counter_has("tomato_blended")):
+                tasks.append("cook_tomato")
+
+        if self.free_station(b.blenders):
+            if self.holding("tomato_raw"):
+                tasks.append("blend_tomato")
+            elif empty and (self.counter_has("tomato_raw") or (self.soup_needed() and self.can_reach_type(Tile.TOMATO))):
+                tasks.append("blend_tomato")
+
+        # plates
+        if b.shared.split:
+            if len(b.free_mutual_counters()) > 0 and self.can_reach_type(Tile.PLATE):
+                if self.holding("plate_empty") or (empty and self.plate_needed()):
+                    tasks.append("handover_plate_empty")
+        elif len(b.free_counters()) > 0:
+            if self.holding("plate_empty"):
+                tasks.append("put_plate")
+            elif empty and self.plate_needed() and self.can_reach_type(Tile.PLATE):
+                tasks.append("put_plate")
+
+        # split map
+        
+        if empty and b.shared.split and len(b.free_mutual_counters()) > 0:
+
+            if self.should_hand_over("meat_raw") and self.meat_needed() and self.can_reach_type(Tile.MEAT):
+                tasks.append("handover_meat_raw")
+
+            if self.should_hand_over("tomato_raw") and self.soup_needed() and self.can_reach_type(Tile.TOMATO):
+                tasks.append("handover_tomato_raw")
+
+            for name in ("tomato_blended", "tomato_cooked", "meat_cooked"):
+                finished_here = self.finished_on(b.blenders, name) or self.finished_on(b.stoves, name)
+                if self.should_hand_over(name) and (finished_here or self.private_counter_has(name)):
+                    tasks.append("handover_" + name)
+
+            for name in ("plate_bread", "plate_soup", "plate_burger"):
+                if self.should_hand_over(name) and self.private_counter_has(name):
+                    tasks.append("handover_" + name)
+
+        # holding something no task above can use -> put it down
+        if not empty and len(tasks) == 0 and len(b.free_counters()) > 0:
+            tasks.append("stash")
+
+        # remove duplicates (serve can be added twice) but keep the order
+        self.possible_tasks = []
+        for task in tasks:
+            if task not in self.possible_tasks:
+                self.possible_tasks.append(task)
+
+        return self.possible_tasks
