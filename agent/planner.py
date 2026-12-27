@@ -166,7 +166,7 @@ def private_counters_with(beliefs, wanted):
     result = []
 
     for pos in counters_with(beliefs, wanted):
-        
+
         if pos not in beliefs.shared.mutual_counters:
             result.append(pos)
     return result
@@ -234,6 +234,21 @@ def planner(task, step, beliefs):
             wanted = ["meat_cooked"]
             sources = finished_with(beliefs, beliefs.stoves, wanted) + counters_with(beliefs, wanted)
             destinations = counters_with(beliefs, ["plate_bread"])
+            return get_then_put(step, beliefs, wanted, sources, destinations)
+
+        case "handover":
+            return get_then_put(step, beliefs, None, [], beliefs.free_mutual_counters())
+
+        case _ if task.startswith("handover_"):
+            item = task[len("handover_"):]
+            wanted = [item]
+            sources = private_counters_with(beliefs, wanted)
+            sources += finished_with(beliefs, beliefs.blenders + beliefs.stoves, wanted)
+
+            if item in HANDOVER_DEPOT:
+                sources += all_of(beliefs, HANDOVER_DEPOT[item])
+                
+            destinations = beliefs.free_mutual_counters()
             return get_then_put(step, beliefs, wanted, sources, destinations)
 
         case _:
