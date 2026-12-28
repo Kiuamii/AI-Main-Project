@@ -4,6 +4,8 @@ from environment.layout import Layout, Tile
 from environment import stations
 from environment.orders import Order
 
+SEED = 9
+
 @dataclass
 class Chef:
     number: int
@@ -51,7 +53,7 @@ def new_game(layout):
 
     # Gör order
     game_orders = Order()
-    game_orders.generate_seed(23645)
+    game_orders.generate_seed(SEED)
 
 
     return GameState(layout, chefs, station_at, game_orders)
