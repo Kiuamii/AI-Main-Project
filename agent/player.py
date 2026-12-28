@@ -1,19 +1,20 @@
-import sys
 from environment.actions import Action
-
-KEYS = {"w": Action.UP, "s": Action.DOWN, "a": Action.LEFT,
-        "d": Action.RIGHT, "e": Action.INTERACT}
 
 class Player:
 
-    def act(self, state):
-        key = input()
-        key = key.strip()
-        if key == "q":
-            sys.exit()
-        else:
-            return KEYS.get(key, Action.WAIT)
+    def __init__(self, key_table):
+        self.task = None
+        self.scores = {}
+        self.key_table = key_table
+        self.next_action = Action.WAIT
+        self.strategy = "Human"
+        self.beliefs = None
 
-class Dud:
+    def key_press(self, key):
+        if self.key_table.get(key) is not None:
+            self.next_action = self.key_table.get(key)
+
     def act(self, state):
-        return Action.WAIT
+        action = self.next_action
+        self.next_action = Action.WAIT
+        return action
