@@ -1,6 +1,6 @@
 from environment.stations import BLENDTIME, COOKTIME
 
-IDLE = 1.00
+GIVEWAY = 1.00
 
 # This table asks how crucial it is to complete certain subtask in a constant value
 PROGRESS_TABLE = {
@@ -130,8 +130,8 @@ def urgency_utility(task, beliefs):
 # def distance_utility(): 
 
 def score_one_task(beliefs, task, weights):
-    if task == "idle":
-        return IDLE
+    if task == "give_way":
+        return GIVEWAY
     progress_score = progress_utility(task) * weights["progress"]
     urgency_score = urgency_utility(task, beliefs) * weights["urgency"]
     total_score = progress_score + urgency_score
@@ -149,4 +149,4 @@ def score_all_tasks(beliefs, tasks, weights):
 # do the same for all tasks in possible_tasks in desire. (DELIBERATION CALLS THIS TASK and picks between them!)
 
 if __name__ == "__main__":
-    print(score_all_tasks(None, ["put_plate", "cook_meat", "serve", "idle"], WEIGHTS))
+    print(score_all_tasks(None, ["put_plate", "cook_meat", "serve", "give_way"], WEIGHTS))

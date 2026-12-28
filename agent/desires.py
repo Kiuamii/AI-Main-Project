@@ -193,7 +193,7 @@ class ChefDesire():
         held = item_name(b.my_holding)
 
         if self.should_step_aside():
-            tasks.append("idle")
+            tasks.append("give_way")
 
         # something in my hands that can't go further here
         if not empty:

@@ -195,8 +195,35 @@ def planner(task, step, beliefs):
             destinations = all_of(beliefs, Tile.WINDOW)
             return get_then_put(step, beliefs, wanted, sources, destinations)
         
- #       case "idle":
-            # MOVES WHEN IN WAY OF OTHER CHEF AND IT HAS NOTHING ELSE TO DO?
+        case "give_way":
+
+            r, c = beliefs.my_pos
+            other_r, other_c = beliefs.other_pos
+
+            best = None
+            farthest_distance = -1
+
+            for tile in beliefs.shared.floor_next_to(beliefs.my_pos):
+
+                if tile == beliefs.other_pos:
+                    continue
+
+                distance = abs(tile[0] - other_r) + abs(tile[1]- other_c)
+                if distance > farthest_distance:
+                    farthest_distance = distance
+                    best = tile
+
+            if best is None:
+                return Action.WAIT, step, Status.DONE
+
+            direction = (best[0] - r, best[1]- c)
+
+            for action, offset in MOVES.items():
+
+                if offset == direction:
+                    return action, step, Status.DONE
+
+                
 
         case "blend_tomato":
             wanted = ["tomato_raw"]
