@@ -61,7 +61,7 @@ def main():
             
 
         draw(screen, state, picture_at, overlays, chef_pictures, item_pictures)
-        draw_log(screen, state, item_pictures, font)
+        draw_log(screen, state, item_pictures, font, agents)
 
         pygame.display.flip() #Actually renders stuff
         clock.tick(24) #24 fps
