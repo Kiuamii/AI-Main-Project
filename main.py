@@ -7,6 +7,7 @@ from environment.actions import Action, MOVES
 from agent.player import Player, Dud
 from agent.beliefs import SharedBeliefs
 from agent.hybrid_agent import HybridAgent
+from agent.utility import score_all_tasks, WEIGHTS
 import pygame
 
 PYGAME_KEYS = {

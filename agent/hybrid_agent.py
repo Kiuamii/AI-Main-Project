@@ -28,6 +28,7 @@ class HybridAgent:
             return
         scores = score_all_tasks(self.beliefs, options, WEIGHTS)
         self.task = max(scores, key=scores.get)
+        print(f"Chef {self.number}: {self.task}", {t: round(s, 2) for t, s in scores.items()})
 #        self.task = options[0]
         self.step = 0
         self.shared.claim(self.number, self.task, None)

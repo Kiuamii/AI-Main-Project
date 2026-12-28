@@ -1,7 +1,8 @@
-# Settings: weight fo each factor and progress value for each task name
+from environment.stations import BLENDTIME, COOKTIME
 
 IDLE = 1.00
 
+# This table asks how crucial it is to complete certain subtask in a constant value
 PROGRESS_TABLE = {
     "serve": 0.90,
     "plate_meat": 0.70,
@@ -15,6 +16,7 @@ PROGRESS_TABLE = {
     "stash": 0.10,
 
 #FOR SPLIT MAP
+    "handover": 0.3,
     "handover_plate_empty": 0.30,
     "handover_meat_raw": 0.60,
     "handover_tomato_raw": 0.40,
@@ -26,18 +28,103 @@ PROGRESS_TABLE = {
     "handover_plate_burger": 0.90
     }
 
-WEIGHTS = {
-    "progress": 0.6
-}
-#dish of exists in desires
+# Must pick values that are not too large or small. Pick too large, and chefs will abandon task
+# that actually was doable. Pick too small, and chefs will continue with task that is impossible.
+# ASK ISAK WHICH IS BETTER. I HAVE CHOSEN THE LATTER HERE
+# This table is estimated time in ticks it takes to complete the WHOLE ORDER from specified subtask.
+# All the cooking and blend times are imported so that these times change dynamically
+URGENCY_TIME_TABLE = {
+    "serve": 5,
+    "plate_meat": 10,
+    "plate_soup": 10,
+    "trash": 0,
+    "cook_tomato": 10 + COOKTIME,
+    "cook_meat": 10 + COOKTIME,
+    "plate_bread": 30, # ???
+    "blend_tomato": 10 + BLENDTIME + COOKTIME,
+    "put_plate": 30, # ???
+    "stash": 0,
 
-#one function per factor
+#FOR SPLIT MAP
+    "handover": 0,
+    "handover_plate_empty": 0,
+    "handover_meat_raw": 15 + COOKTIME,
+    "handover_tomato_raw": 15 + BLENDTIME + COOKTIME,
+    "handover_tomato_blended": 15 + COOKTIME,
+    "handover_tomato_cooked": 20,
+    "handover_meat_cooked": 20,
+    "handover_plate_bread": 40,
+    "handover_plate_soup": 15,
+    "handover_plate_burger": 15
+    }
+
+# This table asks which subtask belongs to which order
+TASK_DISH = {
+    "serve": "any",
+    "plate_meat": "burger",
+    "plate_soup": "soup",
+    "trash": None,
+    "cook_tomato": "soup",
+    "cook_meat": "burger",
+    "plate_bread": "burger",
+    "blend_tomato": "soup",
+    "put_plate": "any",
+    "stash": None,
+
+#FOR SPLIT MAP
+    "handover": "any",
+    "handover_plate_empty": "any",
+    "handover_meat_raw": "burger",
+    "handover_tomato_raw": "soup",
+    "handover_tomato_blended": "soup",
+    "handover_tomato_cooked": "soup",
+    "handover_meat_cooked": "burger",
+    "handover_plate_bread": "burger",
+    "handover_plate_soup": "soup",
+    "handover_plate_burger": "burger"
+    }
+
+# RANDOM VALUES I CHOSE, just percieved importances of each factor
+WEIGHTS = {
+    "progress": 0.8,
+    "urgency": 0.2
+}
 
 def progress_utility(task):
     score = PROGRESS_TABLE[task]
     return score
 
-# def urgency_utility():
+def urgency_utility(task, beliefs):
+    if TASK_DISH[task] == None:
+        return 0
+    
+    first_orders = {}
+    for name, t_remaining in beliefs.orders:
+        first_orders.setdefault(name, t_remaining)
+    soup_order_time = first_orders.get("soup")
+    burger_order_time = first_orders.get("burger")
+
+    time_left = None
+    if TASK_DISH[task] == "soup":
+        if soup_order_time is not None:
+            time_left = soup_order_time
+    elif TASK_DISH[task] == "burger":
+        if burger_order_time is not None:
+            time_left = burger_order_time
+    elif TASK_DISH[task] == "any":
+        time_left = next(iter(first_orders.values()), None)
+    else:
+        return 0
+
+    if time_left is None:
+        return 0
+
+    estimated_time = URGENCY_TIME_TABLE[task]
+    score = estimated_time / (1 + time_left)
+
+    if score > 1:
+        return 0
+    return score
 
 # def distance_utility():
 
@@ -45,8 +132,8 @@ def score_one_task(beliefs, task, weights):
     if task == "idle":
         return IDLE
     progress_score = progress_utility(task) * weights["progress"]
-    # urgency_score = urgency_utility(task) * WEIGHTS.get("urgency")
-    total_score = progress_score # + urgency_score
+    urgency_score = urgency_utility(task, beliefs) * weights["urgency"]
+    total_score = progress_score + urgency_score
     return total_score
 
 def score_all_tasks(beliefs, tasks, weights):
