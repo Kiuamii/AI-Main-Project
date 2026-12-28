@@ -49,16 +49,14 @@ class HybridAgent:
 
         # stuck in the other chef's way -> give up the task so desires can say "idle"
         if self.task is not None and self.beliefs.blocked_ticks >= 2:
-            if "idle" in self.desire.update():
+            if "give_way" in self.desire.update():
                 self.drop_task()
 
         if self.task is None:
             self.choose_task()
 
-        if self.task is None or self.task == "idle":
+        if self.task is None:
             action = Action.WAIT
-            if self.task == "idle":
-                self.drop_task()
         else:
             action, self.step, status = planner(self.task, self.step, self.beliefs)
             if status == Status.DONE or status == Status.FAILED:
