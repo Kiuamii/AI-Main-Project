@@ -126,7 +126,8 @@ def urgency_utility(task, beliefs):
         return 0
     return score
 
-# def distance_utility():
+# ADD MAYBE?
+# def distance_utility(): 
 
 def score_one_task(beliefs, task, weights):
     if task == "idle":
