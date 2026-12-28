@@ -29,9 +29,9 @@ def main():
 
 # Screen opens window on computer that is the size of the amount of tiles (200px per tile)
     screen = pygame.display.set_mode(((state.layout.width * tile_size) + 500, state.layout.height * tile_size))
-    agents = [HybridAgent(shared_beliefs, 1), HybridAgent(shared_beliefs, 2)]
+    agents = [HybridAgent(shared_beliefs, 1, "utility"), HybridAgent(shared_beliefs, 2, "utility")]
     picture_at, overlays, chef_pictures, item_pictures = load_kitchen(state.layout)
-    font = pygame.font.SysFont("arial", 40)
+    font = pygame.font.SysFont("arial", 32)
 
 # Pygame clock takes care of framerate, uses clock.tick(), is NOT the same as game logic tick
     clock = pygame.time.Clock()

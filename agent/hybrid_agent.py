@@ -1,3 +1,5 @@
+import random
+
 from agent.beliefs import ChefBeliefs
 from agent.desires import ChefDesire
 from agent.planner import planner, Status
@@ -7,13 +9,15 @@ from environment.actions import Action
 
 class HybridAgent:
 
-    def __init__(self, shared, number):
+    def __init__(self, shared, number, strategy="utility"):
         self.number = number
         self.shared = shared
+        self.strategy = strategy
         self.beliefs = ChefBeliefs(shared, number)
         self.desire = ChefDesire(self.beliefs)
         self.task = None
         self.step = 0
+        self.scores = {}
 
    
     def drop_task(self):
@@ -26,10 +30,17 @@ class HybridAgent:
         options = self.desire.update()
         if len(options) == 0:
             return
-        scores = score_all_tasks(self.beliefs, options, WEIGHTS)
-        self.task = max(scores, key=scores.get)
-        print(f"Chef {self.number}: {self.task}", {t: round(s, 2) for t, s in scores.items()})
-#        self.task = options[0]
+        
+        self.scores = score_all_tasks(self.beliefs, options, WEIGHTS)
+
+        if self.strategy == "utility":
+            self.task = max(self.scores, key=self.scores.get)
+        elif self.strategy == "priority":
+            self.task = options[0]
+        elif self.strategy == "random":
+            self.task = random.choice(options)
+        print(f"Strategy {self.strategy}: Chef {self.number}: {self.task}", {t: round(s, 2) for t, s in self.scores.items()})
+
         self.step = 0
         self.shared.claim(self.number, self.task, None)
 
