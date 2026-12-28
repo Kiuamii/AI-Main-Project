@@ -63,6 +63,7 @@ class HybridAgent:
                 self.drop_task()
 
 #       bug testifng 
-        print(f"Tick {state.tick} | Chef {self.number}: pos={self.beliefs.my_pos} blocked={self.beliefs.blocked_ticks}")
+        if self.beliefs.blocked_ticks is not 0:
+            print(f"Tick {state.tick} | Chef {self.number}: pos={self.beliefs.my_pos} blocked={self.beliefs.blocked_ticks}")
         self.beliefs.remember_action(action,self.task is not None)
         return action

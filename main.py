@@ -32,13 +32,13 @@ def main():
 
     pygame.init()
 
-    state = new_game(load_layout("open"))
+    state = new_game(load_layout("split"))
     shared_beliefs = SharedBeliefs(state.layout)
     paused = False
 
 # Screen opens window on computer that is the size of the amount of tiles (200px per tile)
     screen = pygame.display.set_mode(((state.layout.width * tile_size) + 576, state.layout.height * tile_size))
-    agents = [Player(PYGAME_KEYS_P1), HybridAgent(shared_beliefs, 2, "utility")]
+    agents = [ HybridAgent(shared_beliefs, 1, "utility"), HybridAgent(shared_beliefs, 2, "utility")]
 #    agents = [HybridAgent(shared_beliefs, 1, "utility"), HybridAgent(shared_beliefs, 2, "utility")]
     picture_at, overlays, chef_pictures, item_pictures = load_kitchen(state.layout)
     header_font = pygame.font.Font("assets/fonts/PixelifySans-VariableFont_wght.ttf", 80)

@@ -260,6 +260,24 @@ def planner(task, step, beliefs):
             sources = finished_with(beliefs, beliefs.stoves, wanted) + counters_with(beliefs, wanted)
             destinations = counters_with(beliefs, ["plate_bread"])
             return get_then_put(step, beliefs, wanted, sources, destinations)
+        
+        case _ if task.startswith("take_"):
+            item = task[len("take_"):]
+            wanted = [item]
+
+            sources = []
+            for pos in counters_with(beliefs, wanted):
+
+                if pos in beliefs.shared.mutual_counters:
+                    sources.append(pos)
+
+            destinations = []
+            for pos in beliefs.free_counters():
+                
+                if pos not in beliefs.shared.mutual_counters:
+                    destinations.append(pos)
+
+            return get_then_put(step, beliefs, wanted, sources, destinations)
 
         case "handover":
             return get_then_put(step, beliefs, None, [], beliefs.free_mutual_counters())

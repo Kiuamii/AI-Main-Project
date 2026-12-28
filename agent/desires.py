@@ -282,6 +282,26 @@ class ChefDesire():
                 if self.should_hand_over(name) and self.private_counter_has(name):
                     tasks.append("handover_" + name)
 
+        if empty and b.shared.split and len(b.free_mutual_counters()) <= 1:
+
+            private_free = []
+            for pos in b.free_counters():
+                if pos not in b.shared.mutual_counters:
+                    private_free.append(pos)
+
+            if len(private_free) > 0:
+                for pos in b.shared.mutual_counters:
+
+                    name = item_name(b.counters.get(pos))
+
+                    if name not in NEXT_STATION:
+                        continue
+
+                    tile = NEXT_STATION[name]
+                    if self.can_reach_type(tile) and not self.other_can_reach_type(tile):
+                        
+                        tasks.append("take_" + name)
+
         # holding something no task above can use -> put it down
         if not empty and len(tasks) == 0 and len(b.free_counters()) > 0:
             tasks.append("stash")

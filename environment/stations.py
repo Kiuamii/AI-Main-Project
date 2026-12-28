@@ -1,7 +1,7 @@
 
 from . import items
-COOKTIME = 40       # how long it takes to cook  (10 sec)(250ms ticks)
-BLENDTIME = 20      # how long it takes to blend (5 sec)(250ms ticks)
+COOKTIME = 20       # how long it takes to cook  (10 sec)(250ms ticks)
+BLENDTIME = 12      # how long it takes to blend (5 sec)(250ms ticks)
 
 class Stove:
 
