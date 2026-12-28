@@ -38,7 +38,7 @@ def create_chef(chef, agent, font):
     else:
         agent_surf.fill((230, 142, 180))
 
-    chef_number_text = font.render(f"Chef {chef.number}", False, (255, 255, 255))
+    chef_number_text = font.render(f"Chef {chef.number}: {agent.strategy}", False, (255, 255, 255))
 
     if agent.task is not None:
         task_text = font.render(f"Task: {agent.task}", False, (255,255,255))
