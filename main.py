@@ -61,7 +61,7 @@ def main():
 
             
 
-        draw(screen, state, picture_at, overlays, chef_pictures, item_pictures)
+        draw(screen, state, picture_at, overlays, chef_pictures, item_pictures, paused, font)
         draw_log(screen, state, item_pictures, font, agents)
 
         pygame.display.flip() #Actually renders stuff

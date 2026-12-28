@@ -249,7 +249,7 @@ def item_name(item):
         return name
     return f"{name}_{state}"
 
-def draw(screen, state, picture_at, overlays, chef_pictures, item_pictures):
+def draw(screen, state, picture_at, overlays, chef_pictures, item_pictures, paused, font):
 
     for (r,c), tile in state.layout.tile_at.items():
         tile_pos = [c*tile_size, r*tile_size, tile_size, tile_size]
@@ -285,3 +285,7 @@ def draw(screen, state, picture_at, overlays, chef_pictures, item_pictures):
 
                 if picture is not None:
                     screen.blit(picture, (c*tile_size, (r - 1)*tile_size))
+
+    if paused == True:
+        paused_text = font.render(f"PAUSED", True, (255, 255, 255))
+        screen.blit(paused_text, (state.layout.width*tile_size/2.2, state.layout.height*tile_size/2.2))
