@@ -111,6 +111,7 @@ CHEF_FILES = {
 OVERLAY_FILES = {
     (Tile.BLENDER, "full"): "assets/station/blender_full.png",
     (Tile.BLENDER, "empty"): "assets/station/blender_empty.png",
+    (Tile.BLENDER, "finished"): "assets/station/blender_finished.png"
 }
 
 ITEM_FILES = {
@@ -212,7 +213,9 @@ def load_kitchen(layout):
 
 def station_status(station):
     if isinstance(station, stations.Blender):
-        if station.holding or station.in_use or station.finished:
+        if station.finished:
+            return "finished"
+        elif station.in_use:
             return "full"
         else:
             return "empty"

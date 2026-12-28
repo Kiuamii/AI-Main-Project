@@ -1,7 +1,6 @@
 import pygame
-import math
 from environment.pygame_render import tile_size
-from environment.orders import Hamburger, Soup
+from environment.orders import Hamburger, Soup, Order
 from environment.pygame_render import item_name
 from agent.player import Player
 
@@ -19,7 +18,7 @@ def create_order(order, item_pictures, font):
             order_surf.blit(soup_img, (5,-10))
         else:
             order_surf.fill((16, 230, 208))
-    text = font.render(f"{math.floor(order.time_remain/4)}", False, (255, 255, 255))
+    text = font.render(f"{(order.time_remain//4)}", False, (255, 255, 255))
     order_surf.blit(text, (60, 30))
     return order_surf
 
@@ -79,6 +78,13 @@ def draw_log(screen, state, item_pictures, font, agents):
 
     for index, box in enumerate(chef_boxes):
         log_window.blit(box, (25, 270 + 225 * index))
+
+    expired_text = font.render(f"Expired orders: {state.orders.expired}", False, (255,255,255))
+    log_window.blit(expired_text, (25, 750))
+
+    served_text = font.render(f"Served orders: {len(state.orders.completed)}", False, (255,255,255))
+    log_window.blit(served_text, (25, 800))
+
     screen.blit(log_window, (state.layout.width * tile_size, 0))
 
 #def draw_log(state):

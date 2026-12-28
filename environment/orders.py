@@ -27,6 +27,7 @@ class Order:
 
         self.order = []         # the live order
         self.completed = []     # list of completed
+        self.expired = 0         # number of failed orders
         self.refrence  = []     # the list where it reads orders and add to the order. 
         self.counter = 0        # where in the ref the order is cuurent at 
         self.wait = []          # waiting time between orders
@@ -68,10 +69,12 @@ class Order:
 
     # Call this every tick to to decreset the time_remaining of the items in order
     def decrease_time(self):
+        orders_before = len(self.order)
         for item in self.order:
             item.time_remain -= 1
         self.order = [item for item in self.order if item.time_remain > 0]
-
+        expired_orders = orders_before - len(self.order)
+        self.expired += expired_orders
     
     # Helper funtion that removes a item from order
     def remove_from_order(self, index):
