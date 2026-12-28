@@ -1,5 +1,6 @@
 from environment.layout import Tile
 from environment.actions import MOVES
+from environment.actions import Action
 from environment import items
 from environment import stations
 from shared.pathfinding import bfs
@@ -179,8 +180,9 @@ class ChefBeliefs:
         # how long it has been blocked
         self.blocked_ticks = 0
 
-    def remember_action(self, action):
-        
+    def remember_action(self, action, had_task):
+
+        self.last_had_action = had_task
         self.last_action = action
 
     def update(self, state):
@@ -315,6 +317,10 @@ class ChefBeliefs:
             if target_is_floor and self.my_pos == self.last_pos:
                 was_blocked = True
 
+        if self.last_action == Action.WAIT and self.last_had_action:
+            was_blocked = True
+
+        
         if was_blocked:
             self.blocked_ticks += 1
         else:

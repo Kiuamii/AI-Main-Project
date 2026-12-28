@@ -53,5 +53,7 @@ class HybridAgent:
             if status == Status.DONE or status == Status.FAILED:
                 self.drop_task()
 
-        self.beliefs.remember_action(action)
+#       bug testifng 
+        print(f"Tick {state.tick} | Chef {self.number}: pos={self.beliefs.my_pos} blocked={self.beliefs.blocked_ticks}")
+        self.beliefs.remember_action(action,self.task is not None)
         return action

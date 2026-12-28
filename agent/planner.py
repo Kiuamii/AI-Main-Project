@@ -184,8 +184,6 @@ def planner(task, step, beliefs):
         case "stash":
             return get_then_put(step, beliefs, None, [], beliefs.free_counters())
 
-#        case "handover":
-            #PUT ITEM ON FREE MUTUALLY ACCESSIBLE COUNTERSPACE (Do later)
 
         case "trash":
             return get_then_put(step, beliefs, None, [], all_of(beliefs, Tile.TRASHCAN))
