@@ -1,23 +1,25 @@
 import pygame
+import math
 from environment.pygame_render import tile_size
 from environment.orders import Hamburger, Soup
+from environment.pygame_render import item_name
 
 def create_order(order, item_pictures, font):
-    burger_img = item_pictures.get("plate_burger")
-    soup_img = item_pictures.get("plate_soup")
+    burger_img = pygame.transform.scale(item_pictures.get("plate_burger"), (64, 64))
+    soup_img = pygame.transform.scale(item_pictures.get("plate_soup"), (64, 64))
 
-    order_surf = pygame.Surface((350, 100))
+    order_surf = pygame.Surface((160, 96))
     if order is not None:
         if isinstance(order, Hamburger):
             order_surf.fill((186, 141, 19))
-            order_surf.blit(burger_img, (0,0))
+            order_surf.blit(burger_img, (5,5))
         elif isinstance(order, Soup):
             order_surf.fill((212, 6, 34))
-            order_surf.blit(soup_img, (0,-10))
+            order_surf.blit(soup_img, (5,-10))
         else:
             order_surf.fill((16, 230, 208))
-    text = font.render(f"{order.time_remain}", True, (255, 255, 255))
-    order_surf.blit(text, (200, 25))
+    text = font.render(f"{math.floor(order.time_remain/4)}", True, (255, 255, 255))
+    order_surf.blit(text, (60, 30))
     return order_surf
 
 def collect_orders(state, item_pictures, font):
@@ -29,15 +31,27 @@ def collect_orders(state, item_pictures, font):
     return all_orders
 
 def create_chef(chef, agent, font):
-    agent_surf = pygame.Surface((225, 300))
+    agent_surf = pygame.Surface((525, 200))
     if chef.number == 1:
         agent_surf.fill((129, 194, 227))
     else:
         agent_surf.fill((230, 142, 180))
-    text = font.render(f"Chef {chef.number}", True, (255, 255, 255))
-    text2 = font.render(f"Task: {agent.task}", True, (255,255,255))
-    agent_surf.blit(text, (10, 10))
-    agent_surf.blit(text2, (10, 50))
+        
+    chef_number_text = font.render(f"Chef {chef.number}", True, (255, 255, 255))
+
+    if agent.task is not None:
+        task_text = font.render(f"Task: {agent.task}", True, (255,255,255))
+    else:
+        task_text = font.render(f"Task: choosing...", True, (255, 255, 255))
+
+    holding_text = font.render(f"Holding: {item_name(chef.holding)}", True, (255,255,255))
+    blocked_text = font.render(f"Blocked: {agent.beliefs.blocked_ticks}", True, (255,255,255))
+
+    agent_surf.blit(chef_number_text, (10, 10))
+    agent_surf.blit(task_text, (10, 50))
+    agent_surf.blit(holding_text, (10, 90))
+    agent_surf.blit(blocked_text, (10, 130))
+
     return agent_surf
 
 def collect_chefs(state, font, agents):
@@ -48,17 +62,20 @@ def collect_chefs(state, font, agents):
 
 
 def draw_log(screen, state, item_pictures, font, agents):
-    log_window = pygame.Surface((500, tile_size * state.layout.height))
+    log_window = pygame.Surface((576, tile_size * state.layout.height))
     log_window.fill((46, 11, 24))
 
     all_orders = collect_orders(state, item_pictures, font)
     chef_boxes = collect_chefs(state, font, agents)
 
     for index, order in enumerate(all_orders):
-        log_window.blit(order, (25,25 + 125*index))
+        if index < 3:
+            log_window.blit(order, (25 + 185*index, 25))
+        else:
+            log_window.blit(order, (25 + 185*(index % 3), 150))
 
     for index, box in enumerate(chef_boxes):
-        log_window.blit(box, (25 + 225 * index, state.layout.height * tile_size - 325))
+        log_window.blit(box, (25, 270 + 225 * index))
     screen.blit(log_window, (state.layout.width * tile_size, 0))
 
 #def draw_log(state):
