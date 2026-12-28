@@ -25,7 +25,17 @@ PROGRESS_TABLE = {
     "handover_meat_cooked": 0.70,
     "handover_plate_bread": 0.60,
     "handover_plate_soup": 0.90,
-    "handover_plate_burger": 0.90
+    "handover_plate_burger": 0.90,
+
+    "take_tomato_raw": 0.35,
+    "take_meat_raw": 0.50,
+    "take_tomato_blended": 0.50,
+    "take_plate_bread": 0.50,
+    "take_tomato_cooked": 0.60,
+    "take_meat_cooked": 0.60,
+    "take_plate_soup": 0.80,
+    "take_plate_burger": 0.80,    
+    
     }
 
 # Must pick values that are not too large or small. Pick too large, and chefs will abandon task
@@ -55,7 +65,16 @@ URGENCY_TIME_TABLE = {
     "handover_meat_cooked": 20,
     "handover_plate_bread": 40,
     "handover_plate_soup": 15,
-    "handover_plate_burger": 15
+    "handover_plate_burger": 15,
+
+    "take_tomato_raw": 0,
+    "take_meat_raw": 0,
+    "take_tomato_blended": 0,
+    "take_plate_bread": 0,
+    "take_tomato_cooked": 0,
+    "take_meat_cooked": 0,
+    "take_plate_soup": 0,
+    "take_plate_burger": 0,
     }
 
 # This table asks which subtask belongs to which order
@@ -81,7 +100,16 @@ TASK_DISH = {
     "handover_meat_cooked": "burger",
     "handover_plate_bread": "burger",
     "handover_plate_soup": "soup",
-    "handover_plate_burger": "burger"
+    "handover_plate_burger": "burger",
+
+    "take_tomato_raw": "soup",
+    "take_meat_raw": "burger",
+    "take_tomato_blended": "soup",
+    "take_plate_bread": "burger",
+    "take_tomato_cooked": "soup",
+    "take_meat_cooked": "burger",
+    "take_plate_soup": "soup",
+    "take_plate_burger": "burger",
     }
 
 # RANDOM VALUES I CHOSE, just percieved importances of each factor
