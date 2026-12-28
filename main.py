@@ -4,18 +4,26 @@ from environment.pygame_render import draw, tile_size, load_kitchen
 from environment.log_render import draw_log
 from environment.game import progress
 from environment.actions import Action, MOVES
-from agent.player import Player, Dud
+from agent.player import Player
 from agent.beliefs import SharedBeliefs
 from agent.hybrid_agent import HybridAgent
 from agent.utility import score_all_tasks, WEIGHTS
 import pygame
 
-PYGAME_KEYS = {
+PYGAME_KEYS_P1 = {
     pygame.K_w: Action.UP,
     pygame.K_a: Action.LEFT,
     pygame.K_d: Action.RIGHT,
     pygame.K_s: Action.DOWN,
     pygame.K_e: Action.INTERACT
+}
+
+PYGAME_KEYS_P2 = {
+    pygame.K_UP: Action.UP,
+    pygame.K_LEFT: Action.LEFT,
+    pygame.K_RIGHT: Action.RIGHT,
+    pygame.K_DOWN: Action.DOWN,
+    pygame.K_m: Action.INTERACT
 }
 TICK_EVENT = pygame.USEREVENT   # A custom event for ticks
 TICK_MS = 250             # length of every tick is ms
@@ -30,7 +38,8 @@ def main():
 
 # Screen opens window on computer that is the size of the amount of tiles (200px per tile)
     screen = pygame.display.set_mode(((state.layout.width * tile_size) + 576, state.layout.height * tile_size))
-    agents = [HybridAgent(shared_beliefs, 1, "utility"), HybridAgent(shared_beliefs, 2, "utility")]
+    agents = [Player(PYGAME_KEYS_P1), Player(PYGAME_KEYS_P2)]
+#    agents = [HybridAgent(shared_beliefs, 1, "utility"), HybridAgent(shared_beliefs, 2, "utility")]
     picture_at, overlays, chef_pictures, item_pictures = load_kitchen(state.layout)
     header_font = pygame.font.Font("assets/fonts/PixelifySans-VariableFont_wght.ttf", 80)
     font = pygame.font.Font("assets/fonts/PixelifySans-VariableFont_wght.ttf", 36)
@@ -51,9 +60,11 @@ def main():
                 running = False
 
             elif event.type == pygame.KEYDOWN: # FOR PLAYER(), NOT FOR AI
-                action = PYGAME_KEYS.get(event.key)
                 if event.key == pygame.K_ESCAPE:
                     paused = not paused
+                for agent in agents:
+                    if isinstance(agent, Player):
+                        agent.key_press(event.key)
 
             elif event.type == TICK_EVENT:
                 if paused is False:

@@ -3,6 +3,7 @@ import math
 from environment.pygame_render import tile_size
 from environment.orders import Hamburger, Soup
 from environment.pygame_render import item_name
+from agent.player import Player
 
 def create_order(order, item_pictures, font):
     burger_img = pygame.transform.scale(item_pictures.get("plate_burger"), (64, 64))
@@ -31,7 +32,7 @@ def collect_orders(state, item_pictures, font):
     return all_orders
 
 def create_chef(chef, agent, font):
-    agent_surf = pygame.Surface((525, 200))
+    agent_surf = pygame.Surface((528, 200))
     if chef.number == 1:
         agent_surf.fill((129, 194, 227))
     else:
@@ -45,12 +46,14 @@ def create_chef(chef, agent, font):
         task_text = font.render(f"Task: choosing...", False, (255, 255, 255))
 
     holding_text = font.render(f"Holding: {item_name(chef.holding)}", False, (255,255,255))
-    blocked_text = font.render(f"Blocked: {agent.beliefs.blocked_ticks}", False, (255,255,255))
+
+    if not isinstance(agent, Player):
+        blocked_text = font.render(f"Blocked: {agent.beliefs.blocked_ticks}", False, (255,255,255))
+        agent_surf.blit(blocked_text, (10, 130))
 
     agent_surf.blit(chef_number_text, (10, 10))
     agent_surf.blit(task_text, (10, 50))
     agent_surf.blit(holding_text, (10, 90))
-    agent_surf.blit(blocked_text, (10, 130))
 
     return agent_surf
 
