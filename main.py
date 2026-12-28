@@ -32,7 +32,8 @@ def main():
     screen = pygame.display.set_mode(((state.layout.width * tile_size) + 576, state.layout.height * tile_size))
     agents = [HybridAgent(shared_beliefs, 1, "utility"), HybridAgent(shared_beliefs, 2, "utility")]
     picture_at, overlays, chef_pictures, item_pictures = load_kitchen(state.layout)
-    font = pygame.font.SysFont("arial", 32)
+    header_font = pygame.font.Font("assets/fonts/PixelifySans-VariableFont_wght.ttf", 80)
+    font = pygame.font.Font("assets/fonts/PixelifySans-VariableFont_wght.ttf", 36)
 
 # Pygame clock takes care of framerate, uses clock.tick(), is NOT the same as game logic tick
     clock = pygame.time.Clock()
@@ -61,7 +62,7 @@ def main():
 
             
 
-        draw(screen, state, picture_at, overlays, chef_pictures, item_pictures, paused, font)
+        draw(screen, state, picture_at, overlays, chef_pictures, item_pictures, paused, font, header_font)
         draw_log(screen, state, item_pictures, font, agents)
 
         pygame.display.flip() #Actually renders stuff

@@ -18,7 +18,7 @@ def create_order(order, item_pictures, font):
             order_surf.blit(soup_img, (5,-10))
         else:
             order_surf.fill((16, 230, 208))
-    text = font.render(f"{math.floor(order.time_remain/4)}", True, (255, 255, 255))
+    text = font.render(f"{math.floor(order.time_remain/4)}", False, (255, 255, 255))
     order_surf.blit(text, (60, 30))
     return order_surf
 
@@ -36,16 +36,16 @@ def create_chef(chef, agent, font):
         agent_surf.fill((129, 194, 227))
     else:
         agent_surf.fill((230, 142, 180))
-        
-    chef_number_text = font.render(f"Chef {chef.number}", True, (255, 255, 255))
+
+    chef_number_text = font.render(f"Chef {chef.number}", False, (255, 255, 255))
 
     if agent.task is not None:
-        task_text = font.render(f"Task: {agent.task}", True, (255,255,255))
+        task_text = font.render(f"Task: {agent.task}", False, (255,255,255))
     else:
-        task_text = font.render(f"Task: choosing...", True, (255, 255, 255))
+        task_text = font.render(f"Task: choosing...", False, (255, 255, 255))
 
-    holding_text = font.render(f"Holding: {item_name(chef.holding)}", True, (255,255,255))
-    blocked_text = font.render(f"Blocked: {agent.beliefs.blocked_ticks}", True, (255,255,255))
+    holding_text = font.render(f"Holding: {item_name(chef.holding)}", False, (255,255,255))
+    blocked_text = font.render(f"Blocked: {agent.beliefs.blocked_ticks}", False, (255,255,255))
 
     agent_surf.blit(chef_number_text, (10, 10))
     agent_surf.blit(task_text, (10, 50))

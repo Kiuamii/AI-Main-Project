@@ -51,7 +51,7 @@ def new_game(layout):
 
     # Gör order
     game_orders = Order()
-    game_orders.generate_seed(3)
+    game_orders.generate_seed(23645)
 
 
     return GameState(layout, chefs, station_at, game_orders)
