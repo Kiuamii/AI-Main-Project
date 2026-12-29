@@ -1,7 +1,7 @@
 from environment.layout import load_layout
 from environment.state import new_game
 from environment.pygame_render import draw, tile_size, load_kitchen
-from environment.log_render import draw_log
+from environment.log_render import draw_log, load_log_pictures, LOG_FILES
 from environment.game import progress
 from environment.actions import Action, MOVES
 from agent.player import Player
@@ -41,8 +41,10 @@ def main():
     agents = [ HybridAgent(shared_beliefs, 1, "utility"), HybridAgent(shared_beliefs, 2, "utility")]
 #    agents = [HybridAgent(shared_beliefs, 1, "utility"), HybridAgent(shared_beliefs, 2, "utility")]
     picture_at, overlays, chef_pictures, item_pictures = load_kitchen(state.layout)
+    log_pictures = load_log_pictures(LOG_FILES)
     header_font = pygame.font.Font("assets/fonts/PixelifySans-VariableFont_wght.ttf", 80)
-    font = pygame.font.Font("assets/fonts/PixelifySans-VariableFont_wght.ttf", 36)
+    subh_font = pygame.font.Font("assets/fonts/PixelifySans-VariableFont_wght.ttf", 52)
+    font = pygame.font.Font("assets/fonts/PixelifySans-VariableFont_wght.ttf", 34)
 
 # Pygame clock takes care of framerate, uses clock.tick(), is NOT the same as game logic tick
     clock = pygame.time.Clock()
@@ -74,7 +76,7 @@ def main():
             
 
         draw(screen, state, picture_at, overlays, chef_pictures, item_pictures, paused, font, header_font)
-        draw_log(screen, state, item_pictures, font, agents)
+        draw_log(screen, state, item_pictures, font, agents, log_pictures, subh_font)
 
         pygame.display.flip() #Actually renders stuff
         clock.tick(24) #24 fps
