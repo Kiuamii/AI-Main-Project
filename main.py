@@ -38,7 +38,7 @@ def main():
 
 # Screen opens window on computer that is the size of the amount of tiles (200px per tile)
     screen = pygame.display.set_mode(((state.layout.width * tile_size) + 576, state.layout.height * tile_size))
-    agents = [ HybridAgent(shared_beliefs, 1, "utility"), Player(PYGAME_KEYS_P1)]
+    agents = [ HybridAgent(shared_beliefs, 1, "utility"), HybridAgent(shared_beliefs, 2, "utility")]
 #    agents = [HybridAgent(shared_beliefs, 1, "utility"), HybridAgent(shared_beliefs, 2, "utility")]
     picture_at, overlays, chef_pictures, item_pictures = load_kitchen(state.layout)
     log_pictures = load_log_pictures(LOG_FILES)

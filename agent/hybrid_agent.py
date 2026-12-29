@@ -62,6 +62,9 @@ class HybridAgent:
             if status == Status.DONE or status == Status.FAILED:
                 self.drop_task()
 
+        if self.number > self.beliefs.other_number and self.beliefs.is_stuck(action):
+            action = Action.WAIT
+
 #       bug testifng 
         if self.beliefs.blocked_ticks is not 0:
             print(f"Tick {state.tick} | Chef {self.number}: pos={self.beliefs.my_pos} blocked={self.beliefs.blocked_ticks}")

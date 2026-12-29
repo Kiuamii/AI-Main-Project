@@ -179,11 +179,19 @@ class ChefBeliefs:
 
         # how long it has been blocked
         self.blocked_ticks = 0
+        self.recent = []    # last 4 (action, position)
 
     def remember_action(self, action, had_task):
 
         self.last_had_action = had_task
         self.last_action = action
+
+        i = (action, self.my_pos)     
+        self.recent.append(i)          
+
+        if len(self.recent) > 4:          
+            self.recent.pop(0)             
+        
 
     def update(self, state):
 
@@ -302,6 +310,19 @@ class ChefBeliefs:
                 self.empty_plate_count += 1
 
     # memory
+    def is_stuck(self, action):
+        actions = [a for a, pos in self.recent] + [action]
+        positions = [pos for a, pos in self.recent] + [self.my_pos]
+
+        if len(actions) < 5 or any(a not in MOVES for a in actions):
+            return False
+
+        shuffle = actions[0] == actions[2] == actions[4] and actions[1] == actions[3] and actions[0] != actions[1]
+        
+        freeze = len(set(actions)) == 1 and len(set(positions)) == 1
+        return shuffle or freeze
+
+    
 
     def update_blocked(self):
 

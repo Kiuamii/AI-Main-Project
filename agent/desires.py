@@ -165,7 +165,9 @@ class ChefDesire():
 
         return not self.can_reach_type(tile) and self.other_can_reach_type(tile)
 
-    # when yiu hvae be stuck for a while and you number i higher yiyu give way. lower number gets prio
+    # when yiu hvae be stuck for a while and you number i higher yiyu 
+    # 
+    #  way. lower number gets prio
     def should_step_aside(self):
 
         if self.beliefs.other_number is None:
@@ -299,7 +301,7 @@ class ChefDesire():
 
                     tile = NEXT_STATION[name]
                     if self.can_reach_type(tile) and not self.other_can_reach_type(tile):
-                        
+
                         tasks.append("take_" + name)
 
         # holding something no task above can use -> put it down

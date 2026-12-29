@@ -4,7 +4,9 @@ from environment.layout import Layout, Tile
 from environment import stations
 from environment.orders import Order
 
-SEED = 9
+
+#1657 most dramatic
+SEED = 1798
 
 @dataclass
 class Chef:
