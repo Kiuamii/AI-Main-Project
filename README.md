@@ -3,14 +3,18 @@
 ## How to run:
 Requires python or python3 downloaded. There are two requirements: pytest and pygame-ce. Either download them on your computer, or download them in a venv in the root folder:
 
-Mac / Linux:
+### Mac / Linux:
 python3 -m venv .venv
+
 source .venv/bin/activate
+
 python -m pip install -r requirements.txt
 
-Windows:
+### Windows:
 python -m venv .venv
+
 .venv\Scripts\activate
+
 python -m pip install -r requirements.txt
 
 Once the requirements are downloaded run the code with:
