@@ -6,7 +6,7 @@ from environment.orders import Order
 
 
 #1657 most dramatic
-SEED = 1798
+SEED = 1657
 
 @dataclass
 class Chef:
