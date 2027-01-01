@@ -40,6 +40,8 @@ def main():
     screen = pygame.display.set_mode(((state.layout.width * tile_size) + 576, state.layout.height * tile_size))
 
 # WRITE HERE TO CHANGE AGENT IMPLEMENTATION, SEE MORE IN README ------------------------------------------
+# FOR HYBRID AGENT: Call HybridAgent(shared_beliefs, 1 OR 2, type). Types are "utility", "priority", "random".
+# FOR HUMAN PLAYER: Call Player(key_table), where key_table is PYGAME_KEYS_P1 or PYGAME_KEYS_P2.
     agents = [ HybridAgent(shared_beliefs, 1, "utility"), HybridAgent(shared_beliefs, 2, "utility")]
 # --------------------------------------------------------------------------------------------------------
 

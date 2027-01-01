@@ -27,6 +27,8 @@ or
 
 python3 main.py
 
+You can pause and unpause the game with escape.
+
 ## How to change agent:
 In main, there is a comment that points to a variable `agents = [...]`. This is where the agents are initialized, and must always be a list of 2 elements. The default when cloning this repo is two utility-based agents. You can play the game with any combination of agents:
 
