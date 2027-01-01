@@ -1,5 +1,8 @@
 # OVERCOOKED AI Hybrid Utility-based BDL model agent
 
+## About project
+This is a project for the course ID1214 at KTH. We have created a simplified version of the popular game Overcooked, developed by Ghost Town Games, as a benchmark for a hybrid agent MAS that uses a BDI framework with utility-based decision-making. ALL visuals assets are 100% hand-drawn.
+
 ## How to run:
 Requires python or python3 downloaded. There are two requirements: pytest and pygame-ce. Either download them on your computer, or download them in a venv in the root folder:
 
@@ -48,4 +51,5 @@ or
 `Player(PYGAME_KEYS_P2)`
 
 P1 has movement keys WASD, interact with E
+
 P2 has movement keys ARROWS, interact with M
