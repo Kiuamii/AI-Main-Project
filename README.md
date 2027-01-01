@@ -17,13 +17,15 @@ python -m venv .venv
 
 python -m pip install -r requirements.txt
 
-Once the requirements are downloaded run the code with:
+### Once the requirements are downloaded run the code with:
 python main.py
-OR
+
+or
+
 python3 main.py
 
 ## How to change agent:
-In main, there is a comment that points to a variable "agents = [...]". This is where the agents are initialized, and must always be a list of 2 elements. The default when cloning this repo is two utility-based agents. You can play the game with any combination of agents:
+In main, there is a comment that points to a variable `agents = [...]`. This is where the agents are initialized, and must always be a list of 2 elements. The default when cloning this repo is two utility-based agents. You can play the game with any combination of agents:
 
 1. Human + Agent
 2. Human + Human
@@ -31,19 +33,19 @@ In main, there is a comment that points to a variable "agents = [...]". This is 
 
 To initialize an agent, call:
 
-HybridAgent(shared_beliefs, 1, "utility")
+`HybridAgent(shared_beliefs, 1, "utility")`
 
 where you can change the LAST argument to change the decision-making algorithm. There are three algorithms to pick between: "utility", "priority", "random". E.g.
 
-HybridAgent(shared_beliefs, 1, "random")
+`HybridAgent(shared_beliefs, 1, "random")`
 
 To initialize a human player, call either:
 
-Player(PYGAME_KEYS_P1)
+`Player(PYGAME_KEYS_P1)`
 
 or
 
-Player(PYGAME_KEYS_P2)
+`Player(PYGAME_KEYS_P2)`
 
 P1 has movement keys WASD, interact with E
 P2 has movement keys ARROWS, interact with M
